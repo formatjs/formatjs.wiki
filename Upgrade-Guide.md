@@ -1,5 +1,3 @@
-# Upgrade Guide
-
 ## `2.0.0`
 
 ### Use React 0.14
