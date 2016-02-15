@@ -1,1 +1,2 @@
-Welcome to the react-intl wiki!
+## Getting Started
+[todo]
