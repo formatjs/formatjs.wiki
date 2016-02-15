@@ -105,7 +105,7 @@ export default injectIntl(RelativeTime);
 
 `injectIntl()` is similar to a `connect()` HOC factory function you might find in a Flux framework to connect a component to a store.
 
-## Change How Messages are Formatted
+### Change How Messages are Formatted
 
 **The way string messages are formatted in React Intl v2 has changed significantly!** This is the most disruptive set of change when upgrading from v1 to v2; but it enables many great new features.
 
@@ -117,7 +117,7 @@ React Intl v2 introduces a new **Message Descriptor** concept which can be used 
 
 **Note:** This upgrade guide will focus on using Message Descriptors that only contain an `id` property.
 
-### Flatten `messages` Object
+#### Flatten `messages` Object
 
 React Intl v2 no longer supports nested `messages` objects, instead the collection of translated string messages passed to `<IntlProvider>` must be flat. This is an explicit design choice which simplifies while increasing flexibility. React Intl v2 does not apply any special semantics to strings with dots; e.g., `"namespaced.string_id"`.
 
@@ -144,7 +144,7 @@ let messages = flattenMessages(nestedMessages);
 
 **Note:** Message ids can still contain `"."`s, so the ids themselves remain the same, it's only the `messages` object structure that needs to change.
 
-### Replace `getIntlMessage()` Calls with Message Descriptors
+#### Replace `getIntlMessage()` Calls with Message Descriptors
 
 The `getIntlMessage()` method that was provided by the `IntlMixin` has been removed in React Intl v2. It was simply a helper that interpreted a message id string with `"."`s by looking up the translated message in a nested `messages` object. With the removal of `IntlMixin` and the change to a flat `messages` object, this method has been removed.
 
@@ -176,7 +176,7 @@ let message = this.props.intl.formatMessage({id: 'some.message.id'}, values);
 
 **Note:** In React Intl v2, the `formatMessage()` function is injected via `injectIntl()`.
 
-### Update `<FormattedMessage>` and `<FormattedHTMLMessage>` Instances
+#### Update `<FormattedMessage>` and `<FormattedHTMLMessage>` Instances
 
 The props for these two components have completely changed in React Intl v2. Instead of taking a `message` prop and treating all other props as values to fill in placeholders in a message, `<FormattedMessage>` and `<FormattedHTMLMessage>` now the same props as a Message Descriptor plus a new `values` prop.
 
@@ -200,11 +200,11 @@ The following example shows up to update a `<FormattedMessage>` instance to use 
 />
 ```
 
-## Update How Relative Times are Formatted
+### Update How Relative Times are Formatted
 
 Minor changes have been made to how the "now" reference time is specified when formatting relative times in React Intl v2. It's uncommon to specify this value outside of test code, so it might not exist in your app.
 
-### Rename `<FormattedRelative>`'s `now` Prop to `initialNow`
+#### Rename `<FormattedRelative>`'s `now` Prop to `initialNow`
 
 A new feature has been added to `<FormattedRelative>` instances in React Intl v2, they now "tick" and stay up to date. Since time moves forward, it was confusing to have a prop named `now`, so it has been renamed to `initialNow`. Any `<FormattedRelative>` instances that use `now` should update to prop name to `initialNow`:
 
@@ -220,7 +220,7 @@ A new feature has been added to `<FormattedRelative>` instances in React Intl v2
 
 **Note:** The `<IntlProvider>` component also has a `initialNow` prop which can be assigned a value to stabilize the "now" reference time for _all_ `<FormattedRelative>` instances. This is useful for universal/isomorphic apps to proper React checksums between the server and client initial render.
 
-### Merge `formatRelative()`'s Second and Third Arguments
+#### Merge `formatRelative()`'s Second and Third Arguments
 
 The signature of the `formatRelative()` function has been aligned with the other `format*()` functions and in React Intl v2, it only accepts two arguments: `value` and `options`. To specify a "now" reference time, add it to the `options` argument, and remove the third `formatOptions` argument:
 
