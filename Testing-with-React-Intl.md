@@ -1,2 +1,126 @@
-[todo]
-[answer: https://github.com/yahoo/react-intl/issues/316]
+## Shallow Rendering
+
+React's `react-addons-test-utils` package contains a [shallow rendering](http://facebook.github.io/react/docs/test-utils.html#shallow-rendering) feature which you might use to test your app's React components. If a component you're trying to test using `ReactShallowRenderer` uses React Intl — specifically `injectIntl()` — you'll need to do extra setup work because React Intl components expect to be nested inside an `<IntlProvider>`.
+
+### Testing Example Components That Use React Intl
+
+The following examples will assume `mocha`, `expect`, and `expect-jsx` test framework.
+
+#### `<ShortDate>` (Basic)
+
+```js
+import React from 'react';
+import {FormattedDate} from 'react-intl';
+
+const ShortDate = (props) => (
+    <FormattedDate
+        value={props.date}
+        year='numeric'
+        month='short'
+        day='2-digit'
+    />
+);
+
+export default ShortDate;
+```
+
+Testing the `<ShortDate>` example component is no different than testing any other basic component in your app using React's shallow rendering:
+
+```js
+import expect from 'expect';
+import expectJSX from 'expect-jsx';
+import React from 'react';
+import {createRenderer} from 'react-addons-test-utils';
+import {FormattedDate} from 'react-intl';
+import ShortDate from '../short-date';
+
+expect.extend(expectJSX);
+
+describe('<ShortDate>', function () {
+    it('renders', function () {
+        const renderer = createRenderer();
+        const date = new Date();
+
+        renderer.render(<ShortDate date={date} />);
+        expect(renderer.getRenderOutput()).toEqualJSX(
+            <FormattedDate
+                value={date}
+                year='numeric'
+                month='short'
+                day='2-digit'
+            />
+        );
+    });
+});
+```
+
+#### `<RelativeDate>` (Advanced, Uses `injectIntl()`)
+
+```js
+import React, {Component} from 'react';
+import {injectIntl, FormattedRelative} from 'react-intl';
+
+const RelativeDate = (props) => (
+    <span title={props.intl.formatDate(props.value)}>
+        <FormattedRelative value={props.value} />
+    </span>
+);
+
+// Using `injectIntl()` to make React Intl's imperative API available to format
+// the date to a string value for the `title` attribute.
+export default injectIntl(RelativeDate);
+```
+
+Testng the `<RelativeDate>` example component is more complicated because it uses `injectIntl()` which creates a wrapper component around the component you defined in your app.
+
+Shallow rendering only tests one level deep and we want to test the rendering of the component defined for our app, so we need to access it via the wrapper's `WrappedComponent` property. Its value will be the component we passed into `injectIntl()`.
+
+Under the hood, `injectIntl()` passes `context.intl` which was created from the `<IntlProvider>` in the component's ancestry to `props.intl`. What we need to do is simulate this for our shallow rendering test:
+
+```js
+/*eslint prefer-arrow-callback: 0*/
+import expect from 'expect';
+import expectJSX from 'expect-jsx';
+import React from 'react';
+import {createRenderer} from 'react-addons-test-utils';
+import {
+    IntlProvider
+    FormattedRelative,
+} from 'react-intl';
+import RelativeDate from '../relative-date';
+
+expect.extend(expectJSX);
+
+describe('<RelativeDate>', function () {
+    it('renders', function () {
+        const renderer = createRenderer();
+        const date = new Date();
+
+        // Construct a new `IntlProvider` instance by passing `props` and
+        // `context` as React would, then call `getChildContext()` to get the
+        // React Intl API, complete with the `format*()` functions.
+        const intlProvider = new IntlProvider({locale: 'en'}, {});
+        const {intl} = intlProvider.getChildContext();
+
+        // Access the underlying `<RelativeDate>` component from the wrapper
+        // component returned from calling `injectIntl()`, and create an
+        // element making sure to pass the `intl` API as a prop to the to
+        // simulate what `injectIntl()` does.
+        renderer.render(
+            <RelativeDate.WrappedComponent
+                date={date}
+                intl={intl}
+            />
+        );
+
+        // Use the `intl` API directly to format the date for the expected
+        // output. This is important when testing absolute dates since their
+        // values will differ based on the timezone where the test is running.
+        expect(renderer.getRenderOutput()).toEqualJSX(
+            <span title={intl.formatDate(date)}>
+                <FormattedRelative value={date} />
+            </span>
+        );
+    });
+});
+```
