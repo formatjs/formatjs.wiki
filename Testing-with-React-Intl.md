@@ -78,7 +78,6 @@ Shallow rendering only tests one level deep and we want to test the rendering of
 Under the hood, `injectIntl()` passes `context.intl` which was created from the `<IntlProvider>` in the component's ancestry to `props.intl`. What we need to do is simulate this for our shallow rendering test:
 
 ```js
-/*eslint prefer-arrow-callback: 0*/
 import expect from 'expect';
 import expectJSX from 'expect-jsx';
 import React from 'react';
