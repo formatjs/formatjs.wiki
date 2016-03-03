@@ -29,6 +29,76 @@ React Intl wraps these APIs in the same way it wraps the built-in Intl APIs.
 
 ## React Intl API
 
+### Locale Data APIs
+
+React Intl provides the following APIs relating to locale data:
+
+#### `addLocaleData`
+
+```js
+type LocaleData = {
+    locale: string,
+    [key: string]: any,
+}
+
+function addLocaleData(data: LocaleData | Array<LocaleData>): void;
+```
+
+#### `defineMessages`
+
+```js
+type MessageDescriptor = {
+    id: string,
+    defaultMessage: string,
+    description?: string,
+};
+
+type MessageDescriptorMap = {[key: string]: MessageDescriptor};
+
+function defineMessages(messageDescriptors: MessageDescriptorMap): MessageDescriptorMap;
+```
+
+### Injection API
+
+#### `injectIntl`
+
+```js
+function injectIntl(
+    WrappedComponent: ReactClass,
+    options?: {
+        intlPropName?: string = 'intl',
+        withRef?: boolean = false,
+    }
+): ReactClass;
+```
+
+#### `intlShape`
+
+```js
+type IntlConfig = {
+    locale: string,
+    formats: object,
+    messages: {[id: string]: string},
+
+    defaultLocale: string,
+    defaultFormats: object,
+};
+
+type IntlFormat = {
+    formatDate: (value: any, options?: object) => string,
+    formatTime: (value: any, options?: object) => string,
+    formatRelative: (value: any, options?: object) => string,
+    formatNumber: (value: any, options?: object) => string,
+    formatPlural: (value: any, options?: object) => string,
+    formatMessage: (messageDescriptor: MessageDescriptor, values?: object) => string,
+    formatHTMLMessage: (messageDescriptor: MessageDescriptor, values?: object) => string,
+};
+
+const intlShape: IntlConfig & IntlFormat & {now: () => number};
+```
+
+### Formatting API
+
 _todo_
 
 ## React Intl Components
