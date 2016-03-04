@@ -66,8 +66,8 @@ function defineMessages(messageDescriptors: MessageDescriptorMap): MessageDescri
 function injectIntl(
     WrappedComponent: ReactClass,
     options?: {
-        intlPropName?: string = 'intl',
-        withRef?: boolean = false,
+        intlPropName: string = 'intl',
+        withRef: boolean = false,
     }
 ): ReactClass;
 ```
@@ -80,8 +80,8 @@ type IntlConfig = {
     formats: object,
     messages: {[id: string]: string},
 
-    defaultLocale: string,
-    defaultFormats: object,
+    defaultLocale: string = 'en',
+    defaultFormats: object = {},
 };
 
 type IntlFormat = {
@@ -97,9 +97,128 @@ type IntlFormat = {
 const intlShape: IntlConfig & IntlFormat & {now: () => number};
 ```
 
-### Formatting API
+### Date Formatting APIs
 
-_todo_
+```js
+type DateTimeFormatOptions = {
+    localeMatcher: 'best fit' | 'lookup' = 'best fit',
+    formatMatcher: 'basic' | 'best fit' = 'best fit',
+
+    timeZone: string,
+    hour12  : bool,
+
+    weekday     : 'narrow' | 'short' | 'long',
+    era         : 'narrow' | 'short' | 'long',
+    year        : 'numeric' | '2-digit',
+    month       : 'numeric' | '2-digit' | 'narrow' | 'short' | 'long',
+    day         : 'numeric' | '2-digit',
+    hour        : 'numeric' | '2-digit',
+    minute      : 'numeric' | '2-digit',
+    second      : 'numeric' | '2-digit',
+    timeZoneName: 'short' | 'long',
+};
+```
+
+#### `formatDate`
+
+```js
+function formatDate(
+    value: any,
+    options?: DateTimeFormatOptions & {format: string}
+): string;
+```
+
+#### `formatTime`
+
+```js
+function formatTime(
+    value: any,
+    options?: DateTimeFormatOptions & {format: string}
+): string;
+```
+
+#### `formatRelative`
+
+```js
+type RelativeFormatOptions = {
+    style: 'best fit' | 'numeric' = 'best fit',
+    units: 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year',
+};
+
+function formatTime(
+    value: any,
+    options?: RelativeFormatOptions & {format: string, now: any}
+): string;
+```
+
+### Number Formatting APIs
+
+#### `formatNumber`
+
+```js
+type NumberFormatOptions = {
+    localeMatcher: 'best fit' | 'lookup' = 'best fit',
+
+    style: 'decimal' | 'currency' | 'percent' = 'decimal',
+
+    currency       : string,
+    currencyDisplay: 'symbol' | 'code' | 'name' = 'symbol',
+
+    useGrouping: boolean = true,
+
+    minimumIntegerDigits    : number = 1,
+    minimumFractionDigits   : number,
+    maximumFractionDigits   : number,
+    minimumSignificantDigits: number = 1,
+    maximumSignificantDigits: number,
+};
+
+function formatNumber(
+    value: any,
+    options?: NumberFormatOptions & {format: string}
+): string;
+```
+
+#### `formatPlural`
+
+```js
+type PluralFormatOptions = {
+    style: 'cardinal' | 'ordinal' = 'cardinal',
+};
+
+function formatPlural(
+    value: any,
+    options?: PluralFormatOptions
+): 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
+```
+
+### String Formatting APIs
+
+```js
+type MessageDescriptor = {
+    id: string,
+    defaultMessage: string,
+    description?: string,
+};
+```
+
+#### `formatMessage`
+
+```js
+function formatMessage(
+    messageDescriptor: MessageDescriptor,
+    values?: object
+): string;
+```
+
+#### `formatHTMLMessage`
+
+```js
+function formatHTMLMessage(
+    messageDescriptor: MessageDescriptor,
+    values?: object
+): string; string;
+```
 
 ## React Intl Components
 
