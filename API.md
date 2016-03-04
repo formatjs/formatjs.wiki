@@ -69,7 +69,19 @@ type MessageDescriptorMap = {[key: string]: MessageDescriptor};
 function defineMessages(messageDescriptors: MessageDescriptorMap): MessageDescriptorMap;
 ```
 
-This function is exported by the `react-intl` package and is simply a _hook_ for the [`babel-plugin-react-intl`](https://github.com/yahoo/babel-plugin-react-intl) package to use when extracting default messages defined in JavaScript source files.
+This function is exported by the `react-intl` package and is simply a _hook_ for the [`babel-plugin-react-intl`](https://github.com/yahoo/babel-plugin-react-intl) package to use when extracting default messages defined in JavaScript source files. This function simply returns the Message Descriptor map object that's passed-in.
+
+```js
+import {defineMessages} from 'react-intl';
+
+const messages = defineMessages({
+    greeting: {
+        id: 'app.home.greeting',
+        description: 'Message to greet the user.',
+        defaultMessage: 'Hello, {name}!',
+    },
+});
+```
 
 ### Injection API
 
