@@ -217,7 +217,7 @@ function formatMessage(
 function formatHTMLMessage(
     messageDescriptor: MessageDescriptor,
     values?: object
-): string; string;
+): string;
 ```
 
 ## React Intl Components
