@@ -44,6 +44,17 @@ type LocaleData = {
 function addLocaleData(data: LocaleData | Array<LocaleData>): void;
 ```
 
+This function is exported by the `react-intl` package and provides a way to register locale data with the library.
+
+```js
+import {addLocaleData} from 'react-intl';
+import frLocaleData from 'react-intl/locale-data/fr';
+
+addLocaleData(frLocaleData);
+```
+
+**Note:** This function mutates a shared locale data registry which is used by all importers of the module instance.
+
 #### `defineMessages`
 
 ```js
@@ -57,6 +68,8 @@ type MessageDescriptorMap = {[key: string]: MessageDescriptor};
 
 function defineMessages(messageDescriptors: MessageDescriptorMap): MessageDescriptorMap;
 ```
+
+This function is exported by the `react-intl` package and is simply a _hook_ for the [`babel-plugin-react-intl`](https://github.com/yahoo/babel-plugin-react-intl) package to use when extracting default messages defined in JavaScript source files.
 
 ### Injection API
 
