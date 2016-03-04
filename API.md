@@ -69,7 +69,7 @@ type MessageDescriptorMap = {[key: string]: MessageDescriptor};
 function defineMessages(messageDescriptors: MessageDescriptorMap): MessageDescriptorMap;
 ```
 
-This function is exported by the `react-intl` package and is simply a _hook_ for the [`babel-plugin-react-intl`](https://github.com/yahoo/babel-plugin-react-intl) package to use when extracting default messages defined in JavaScript source files. This function simply returns the Message Descriptor map object that's passed-in.
+This function is exported by the `react-intl` package and is simply a _hook_ for the [babel-plugin-react-intl](https://github.com/yahoo/babel-plugin-react-intl) package to use when extracting default messages defined in JavaScript source files. This function simply returns the Message Descriptor map object that's passed-in.
 
 ```js
 import {defineMessages} from 'react-intl';
@@ -85,6 +85,8 @@ const messages = defineMessages({
 
 ### Injection API
 
+React Intl provides an API to _inject_ the imperative formatting API into a React component via its `props`. This should be used when your React component needs to format data to a string value where a React element is not suitable; e.g., a `title` or `aria` attribute, or for side-effect in `componentDidMount`.
+
 #### `injectIntl`
 
 ```js
@@ -95,6 +97,28 @@ function injectIntl(
         withRef: boolean = false,
     }
 ): ReactClass;
+```
+
+This function is exported by the `react-intl` package and is a High-Order Component (HOC) factory. It will wrap the passed-in React component with another React component which provides the imperative formatting API into the wrapped component via its `props`. (This is similar to the connect-to-stores pattern found in many Flux implementations.)
+
+By default, the formatting API will be provided to the wrapped component via `props.intl`, but this can be overridden when specifying `options.intlPropName`. The value of the prop will be of type [`intlShape`](#intlshape), defined in the next section.
+
+```js
+import React, {PropTypes} from 'react';
+import {injectIntl, intlShape, FormattedRelative} from 'react-intl';
+
+const Component = ({date, intl}) => (
+    <span title={intl.formatDate(date)}>
+        <FormattedRelative value={date} />
+    </span>
+);
+
+Component.propTypes = {
+    date: PropTypes.any.isRequired,
+    intl: intlShape.isRequired,
+};
+
+export default injectIntl(Component);
 ```
 
 #### `intlShape`
@@ -121,6 +145,14 @@ type IntlFormat = {
 
 const intlShape: IntlConfig & IntlFormat & {now: () => number};
 ```
+
+This function is exported by the `react-intl` package and provides an object-shape [React prop validator](http://facebook.github.io/react/docs/reusable-components.html#prop-validation) that can be used in conjunction with the [`injectIntl`](#injectintl) HOC factory function.
+
+The definition above shows what the `props.intl` object will look like that's injected to your component via `injectintl`. It's made up of three parts:
+
+- __`IntlConfig`:__ The intl metadata passed as props into the parent `<IntlProvider>`.
+- __`IntlFormat`:__ The imperative formatting API described below.
+- __`now`:__ A function that returns the current time.
 
 ### Date Formatting APIs
 
