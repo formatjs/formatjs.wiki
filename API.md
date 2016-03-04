@@ -156,6 +156,16 @@ The definition above shows what the `props.intl` object will look like that's in
 
 ### Date Formatting APIs
 
+React Intl provides three functions to format dates:
+
+- [`formatDate`](#formatdate)
+- [`formatTime`](#formattime)
+- [`formatRelative`](#formatrelative)
+
+These APIs are used by their corresponding `<FormattedDate>`, `<FormattedTime>`, and `<FormattedRelative>` components and can be [injected](#injectintl) into your component via its `props`.
+
+Each of these APIs support custom named formats via their `format` option which can be specified on `<IntlProvider>`. Both `formatDate` and `formatTime` use [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) which allows them to provide the following formatting options:
+
 ```js
 type DateTimeFormatOptions = {
     localeMatcher: 'best fit' | 'lookup' = 'best fit',
@@ -176,6 +186,8 @@ type DateTimeFormatOptions = {
 };
 ```
 
+**See:** The [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) docs for details on each of these options.
+
 #### `formatDate`
 
 ```js
@@ -185,6 +197,16 @@ function formatDate(
 ): string;
 ```
 
+This function will return a formatted date string. It expects a `value` which can be parsed as a date (i.e., `isFinite(new Date(value))`), and accepts `options` that conform to `DateTimeFormatOptions`.
+
+```js
+formatDate(Date.now(), {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+}); // "3/4/2016"
+```
+
 #### `formatTime`
 
 ```js
@@ -192,6 +214,20 @@ function formatTime(
     value: any,
     options?: DateTimeFormatOptions & {format: string}
 ): string;
+```
+
+This function will return a formatted date string, but it differs from [`formatDate`](#formatdate) by having the following default options:
+```js
+{
+    hour: 'numeric',
+    minute: 'numeric',
+}
+```
+
+It expects a `value` which can be parsed as a date (i.e., `isFinite(new Date(value))`), and accepts `options` that conform to `DateTimeFormatOptions`.
+
+```js
+formatTime(Date.now()); // "4:03 PM"
 ```
 
 #### `formatRelative`
@@ -207,6 +243,22 @@ function formatTime(
     options?: RelativeFormatOptions & {format: string, now: any}
 ): string;
 ```
+
+This function will return a formatted relative time string (e.g., "1 hour ago"). It expects a `value` which can be parsed as a date (i.e., `isFinite(new Date(value))`), and accepts `options` that conform to `RelativeFormatOptions`.
+
+```js
+const now = Date.now();
+formatRelative(now); // "now"
+formatRelative(now - 1000); // "1 second ago"
+formatRelative(now + 1000 * 60 * 60); // "in 1 hour"
+formatRelative(now - 1000 * 60 * 60 * 24); // "yesterday"
+formatRelative(now - 1000 * 60 * 60 * 24, {style: 'numeric'}); // "1 day ago"
+formatRelative(now - 1000 * 60 * 60 * 24, {units: 'hour'}); // "24 hours ago"
+```
+
+By default, the `value` is compared with the current time at the time the function is called, but this reference time value can be explicitly specified via the `now` option.
+
+**Note:** The reason [`intlShape`](#intlshape) has a `now` function is to allow both `<IntlProvider>` and `<FormattedRelative>` components to provide an `intialProp` prop. This allows for the current time to be fixed for things like testing or server-side rendering in an isomorphic/universal React app.
 
 ### Number Formatting APIs
 
