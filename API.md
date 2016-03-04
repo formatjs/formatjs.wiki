@@ -258,7 +258,7 @@ formatRelative(now - 1000 * 60 * 60 * 24, {units: 'hour'}); // "24 hours ago"
 
 By default, the `value` is compared with the current time at the time the function is called, but this reference time value can be explicitly specified via the `now` option.
 
-**Note:** The reason [`intlShape`](#intlshape) has a `now` function is to allow both `<IntlProvider>` and `<FormattedRelative>` components to provide an `intialProp` prop. This allows for the current time to be fixed for things like testing or server-side rendering in an isomorphic/universal React app.
+**Note:** The reason [`intlShape`](#intlshape) has a `now` function is to allow both `<IntlProvider>` and `<FormattedRelative>` components to provide an `initialNow` prop. This allows for the current time to be fixed for things like testing or server-side rendering in an isomorphic/universal React app.
 
 ### Number Formatting APIs
 
