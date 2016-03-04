@@ -267,7 +267,16 @@ By default, the `value` is compared with the current time at the time the functi
 
 ### Number Formatting APIs
 
+React Intl provides two functions to format numbers:
+
+- [`formatNumber`](#formatnumber)
+- [`formatPlural`](#formatplural)
+
+These APIs are used by their corresponding `<FormattedNumber>`, and `<FormattedPlural>` components and can be [injected](#injectintl) into your component via its `props`.
+
 #### `formatNumber`
+
+This function uses [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) which allows them to provide the following formatting options:
 
 ```js
 type NumberFormatOptions = {
@@ -293,6 +302,14 @@ function formatNumber(
 ): string;
 ```
 
+This function will return a formatted number string. It expects a `value` which can be parsed as a number, and accepts `options` that conform to `NumberFormatOptions`.
+
+```js
+formatNumber(1000); // "1,000"
+formatNumber(0.5, {style: 'percent'}); // "50%"
+formatNumber(1000, {style: 'currency', currency: 'USD'}); // $1,000
+```
+
 #### `formatPlural`
 
 ```js
@@ -305,6 +322,21 @@ function formatPlural(
     options?: PluralFormatOptions
 ): 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
 ```
+
+This function will return a plural category string: `"zero"`, `"one"`, `"two"`, `"few"`, `"many"`, or `"other"`. It expects a `value` which can be parsed as a number, and accepts `options` that conform to `PluralFormatOptions`.
+
+This is a low-level utility whose output could be provided to a `switch` statement to select a particular string to display.
+
+```js
+formatPlural(0); // "other"
+formatPlural(1); // "one"
+formatPlural(2); // "other"
+formatPlural(2, {style: 'ordinal'}); // "two"
+formatPlural(3, {style: 'ordinal'}); // "few"
+formatPlural(4, {style: 'ordinal'}); // "other"
+```
+
+**Note:** This function should only be used in apps that only need to support one language. If your app supports multiple languages use [`formatMessage`](#formatmessage) instead.
 
 ### String Formatting APIs
 
