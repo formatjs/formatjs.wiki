@@ -340,13 +340,60 @@ formatPlural(4, {style: 'ordinal'}); // "other"
 
 ### String Formatting APIs
 
+React Intl provides two functions to format strings/messages:
+
+- [`formatMessage`](#formatmessage)
+- [`formatHTMLMessage`](#formathtmlmessage)
+
+These APIs are used by their corresponding `<FormattedMessage>`, and `<FormattedHTMLMessage>` components and can be [injected](#injectintl) into your component via its `props`.
+
+#### Message Syntax
+
+String/Message formatting is a paramount feature of React Intl and it builds on [ICU Message Formatting](http://userguide.icu-project.org/formatparse/messages) by using the [ICU Message Syntax](http://formatjs.io/guides/message-syntax/). This message syntax allows for simple to complex messages to defined, translated, and then formatted at runtime.
+
+**Simple Message:**
+```
+Hello, {name}
+```
+
+**Complex Message:**
+```
+Hello, {name}, you have {itemCount, plural,
+    =0 {no items}
+    one {# item}
+    other {# items}
+}.
+```
+
+**See:** The [Message Syntax Guide](http://formatjs.io/guides/message-syntax/) on the [FormatJS website](http://formatjs.io/).
+
+#### Message Descriptor
+
+React Intl has a Message Descriptor concept which is used to define your app's default messages/strings and is passed into `formatMessage` and `formatHTMLMessage`. The Message Descriptors work very well for providing the data necessary for having the strings/messages translated, and they contain the following properties:
+
+- __`id`:__ A unique, stable identifier for the message
+- __`description`:__ Context for the translator about how it's used in the UI
+- __`defaultMessage`:__ The default message (probably in English)
+
 ```js
 type MessageDescriptor = {
     id: string,
-    defaultMessage: string,
+    defaultMessage?: string,
     description?: string,
 };
 ```
+
+**Note:** The [babel-plugin-react-intl](https://github.com/yahoo/babel-plugin-react-intl) package can be used to extract Message Descriptors defined in JavaScript source files.
+
+#### Message Formatting Fallbacks
+
+The message formatting APIs go the extra mile to provide fallbacks for the common situations where formatting fails; at the very least a non-empty string should always be returned. Here's the message formatting fallback algorithm:
+
+1. Lookup and format the translated message at `id`, passed to `<IntlProvider>`.
+2. Fallback to formatting the `defaultMessage`.
+3. Fallback to translated message at `id`'s source.
+4. Fallback to `defaultMessage` source.
+5. Fallback to the literal message `id`.
 
 #### `formatMessage`
 
@@ -357,6 +404,26 @@ function formatMessage(
 ): string;
 ```
 
+This function will return a formatted message string. It expects a `MessageDescriptor` with at least an `id` property, and accepts a shallow `values` object which are used to fill placeholders in the message.
+
+If a translated message with the `id` has been passed to the `<IntlProvider>` via its `messages` prop it will be formatted, otherwise it will fallback to formatting `defaultMessage`. See: [Message Formatting Fallbacks](#message-formatting-fallbacks) for more details.
+
+```js
+const messages = defineMessages({
+    greeting: {
+        id: 'app.greeting',
+        defaultMessage: 'Hello, {name}!',
+        description: 'Greeting to welcome the user to the app',
+    },
+});
+
+formatMessage(messages.greeting, {name: 'Eric'}); // "Hello, Eric!"
+```
+
+The message we defined using [`defineMessages`](#definemessages) to support extraction via `babel-plugin-react-intl`, but it doesn't have to be if you're not using the Babel plugin.
+
+**Note:** Messages can be simple strings _without_ placeholders, and that's the most common type of message.
+
 #### `formatHTMLMessage`
 
 ```js
@@ -365,6 +432,8 @@ function formatHTMLMessage(
     values?: object
 ): string;
 ```
+
+**Note:** This API is provided to format legacy string message that contain HTML, but is not recommended, use [`<FormattedMessage>`](https://github.com/yahoo/react-intl/wiki/Components) instead.
 
 ## React Intl Components
 
