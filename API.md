@@ -241,7 +241,7 @@ type RelativeFormatOptions = {
     units: 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year',
 };
 
-function formatTime(
+function formatRelative(
     value: any,
     options?: RelativeFormatOptions & {format: string, now: any}
 ): string;
