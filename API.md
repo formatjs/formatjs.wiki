@@ -175,7 +175,7 @@ type DateTimeFormatOptions = {
     formatMatcher: 'basic' | 'best fit' = 'best fit',
 
     timeZone: string,
-    hour12  : bool,
+    hour12  : boolean,
 
     weekday     : 'narrow' | 'short' | 'long',
     era         : 'narrow' | 'short' | 'long',
