@@ -6,16 +6,16 @@ React Intl v2 has a peer dependency on `react@^0.14.0` and now takes advantage o
 
 ### Update How Locale Data is Added
 
-The locale data modules in React Intl v2 have been refactored to _provide_ data, instead of mutating React Intl's internal locale data registry. The `dist/locale-data/*` files are also decoupled from the `ReactIntl` global and instead provide UMD modules with a new `ReactIntlLocaleData` global. These changes, mean apps need update how they are registering the locale data they need in the browser.
+The locale data modules in React Intl v2 have been refactored to _provide_ data, instead of mutating React Intl's internal locale data registry. The `react-intl/locale-data/*` files are also decoupled from the `ReactIntl` global and instead provide UMD modules with a new `ReactIntlLocaleData` global. These changes, mean apps need update how they are registering the locale data they need in the browser.
 
 #### Add Call to `addLocaleData()` in Browser
 
-There is now an `addLocaleData()` function that needs to be called with the locale data that has been loaded. You can do the following in your main client JavaScript entry point:
+There is now an [`addLocaleData()`](https://github.com/yahoo/react-intl/wiki/API#addlocaledata) function that needs to be called with the locale data that has been loaded. You can do the following in your main client JavaScript entry point:
 
 This assumes a locale data `<script>` is added based on the request; e.g., for French speaking users:
 
 ```html
-<script src="react-intl/dist/locale-data/fr.js"></script>
+<script src="react-intl/locale-data/fr.js"></script>
 ```
 
 **Using `<script src="react-intl/dist/react-intl.js>`:**
@@ -42,11 +42,11 @@ if ('ReactIntlLocaleData' in window) {
 
 ### Remove Intl Mixin
 
-**The `IntlMixin` has been removed from React Intl v2.** The mixin did two things: it automatically propagated `locales`, `formats`, and `messages` throughout an app's hierarchy, and it provided an imperative API via `format*()` functions. These jobs are now handled by `<IntlProivder>` and `injectIntl()`, respectively:
+**The `IntlMixin` has been removed from React Intl v2.** The mixin did two things: it automatically propagated `locales`, `formats`, and `messages` throughout an app's hierarchy, and it provided an imperative API via `format*()` functions. These jobs are now handled by [`<IntlProivder>`](https://github.com/yahoo/react-intl/wiki/Components#intl-provider-component) and [`injectIntl()`](https://github.com/yahoo/react-intl/wiki/API#injection-api), respectively:
 
 #### Update to `<IntlProvider>`
 
-In React Intl v1, you would add the `IntlMixin` to your root component; e.g., `<App>`. Remove the `IntlMixin` and instead wrap your root component with `<IntlProvider>`:
+In React Intl v1, you would add the `IntlMixin` to your root component; e.g., `<App>`. Remove the `IntlMixin` and instead wrap your root component with [`<IntlProivder>`](https://github.com/yahoo/react-intl/wiki/Components#intl-provider-component):
 
 ```js
 import ReactDOM from 'react-dom';
@@ -64,9 +64,9 @@ ReactDOM.render(
 
 #### Update to `injectIntl()`
 
-The `IntlMixin` also provided the imperative API for custom components to use the `format*()` methods; e.g., `formatDate()` to get formatted strings for using in places like `title` and `aria` attribute. Remove the `IntlMixin` and instead use the `injectIntl()` Hight Order Component (HOC) factory function to inject the imperative API via `props`.
+The `IntlMixin` also provided the imperative API for custom components to use the `format*()` methods; e.g., `formatDate()` to get formatted strings for using in places like `title` and `aria` attribute. Remove the `IntlMixin` and instead use the [`injectIntl()`](https://github.com/yahoo/react-intl/wiki/API#injectintl) Hight Order Component (HOC) factory function to inject the imperative API via `props`.
 
-Here's an example of a custom `<RelativeTime>` stateless component which uses `injectIntl()` and the imperative API:
+Here's an example of a custom `<RelativeTime>` stateless component which uses `injectIntl()` and the imperative [`formatDate()`](https://github.com/yahoo/react-intl/wiki/API#formatdate) API:
 
 ```js
 import React from 'react';
@@ -109,7 +109,7 @@ export default injectIntl(RelativeTime);
 
 **The way string messages are formatted in React Intl v2 has changed significantly!** This is the most disruptive set of change when upgrading from v1 to v2; but it enables many great new features.
 
-React Intl v2 introduces a new **Message Descriptor** concept which can be used to define an app's default string messages. A Message Descriptor is an object with the following properties, `id` is the only required prop:
+React Intl v2 introduces a new [**Message Descriptor**](https://github.com/yahoo/react-intl/wiki/API#message-descriptor) concept which can be used to define an app's default string messages. A Message Descriptor is an object with the following properties, `id` is the only required prop:
 
 - **`id`**: A unique, stable identifier for the message
 - **`description`**: Context for the translator about how it's used in the UI
@@ -119,7 +119,7 @@ React Intl v2 introduces a new **Message Descriptor** concept which can be used 
 
 #### Flatten `messages` Object
 
-React Intl v2 no longer supports nested `messages` objects, instead the collection of translated string messages passed to `<IntlProvider>` must be flat. This is an explicit design choice which simplifies while increasing flexibility. React Intl v2 does not apply any special semantics to strings with dots; e.g., `"namespaced.string_id"`.
+React Intl v2 no longer supports nested `messages` objects, instead the collection of translated string messages passed to [`<IntlProivder>`](https://github.com/yahoo/react-intl/wiki/Components#intl-provider-component) must be flat. This is an explicit design choice which simplifies while increasing flexibility. React Intl v2 does not apply any special semantics to strings with dots; e.g., `"namespaced.string_id"`.
 
 Apps using a nested `messages` object structure could use the following function to flatten their object according to React Intl v1's semantics:
 
@@ -174,7 +174,7 @@ let message = this.formatMessage(this.getIntlMessage('some.message.id'), values)
 let message = this.props.intl.formatMessage({id: 'some.message.id'}, values);
 ```
 
-**Note:** In React Intl v2, the `formatMessage()` function is injected via `injectIntl()`.
+**Note:** In React Intl v2, the [`formatMessage()`](https://github.com/yahoo/react-intl/wiki/API#formatmessage) function is injected via [`injectIntl()`](https://github.com/yahoo/react-intl/wiki/API#injectintl).
 
 #### Update `<FormattedMessage>` and `<FormattedHTMLMessage>` Instances
 
@@ -237,4 +237,4 @@ let relative = this.props.intl.formatRelative(date, {
 });
 ```
 
-**Note:** In React Intl v2, the `formatRelative()` function is injected via `injectIntl()`.
+**Note:** In React Intl v2, the [`formatRelative()`](https://github.com/yahoo/react-intl/wiki/API#formatrelative) function is injected via [`injectIntl()`](https://github.com/yahoo/react-intl/wiki/API#injectintl).
