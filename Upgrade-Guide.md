@@ -47,7 +47,7 @@ if ('ReactIntlLocaleData' in window) {
 **Note:** This decoupling of the library from the locale data, allows for the files to be loaded via `<script async>`. When using async scripts, your client bootstrapping code will need to wait for the `load` event, including the code above.
 
 #### Safari Compatibility
-As the "Intl" window object is not available in Safari, enabling compatibility requires the "intl" polyfill https://www.npmjs.com/package/intl 
+As the "Intl" window object is not available in Safari, enabling compatibility requires the "intl" polyfill: https://www.npmjs.com/package/intl 
 
 **Note:** You will need to separately load the base data for each language you intend to use from this polyfill (via require or import) in addition to using addLocaleData() to get data for these languages from react-intl
 
