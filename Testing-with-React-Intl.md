@@ -83,8 +83,8 @@ import expectJSX from 'expect-jsx';
 import React from 'react';
 import {createRenderer} from 'react-addons-test-utils';
 import {
-    IntlProvider
-    FormattedRelative,
+    IntlProvider,
+    FormattedRelative
 } from 'react-intl';
 import RelativeDate from '../relative-date';
 
@@ -123,3 +123,5 @@ describe('<RelativeDate>', function () {
     });
 });
 ```
+
+**Note:** If you're using PhantomJS to test you may need to install an Intl shim as PhantomJS does not come packaged with the API by default. A karma solution can be found here: [karma-intl-shim](https://github.com/walmartlabs/karma-intl-shim), 
