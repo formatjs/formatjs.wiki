@@ -1,3 +1,40 @@
+- [`Intl` Polyfill](#intl-polyfill)
+- [Shallow Rendering](#shallow-rendering)
+
+## `Intl` Polyfill
+
+React Intl uses the built-in [`Intl` APIs](https://mdn.io/intl) in JavaScript. This means that the environment in which the tests are running _must_ have the `Intl` APIs. If you're testing in an older browser, Node < 0.12, or PhantomJS, you'll need to load the [Intl Polyfill](https://github.com/andyearnshaw/Intl.js).
+
+### Mocha
+
+If you're using [Mocha](https://mochajs.org/) as your test runner and testing on older JavaScript runtimes, you can load the Intl Polyfill via the CLI or by adding a `<script>` in the browser.
+
+#### Command Line
+
+Make sure the `intl` package is installed as a `devDependency`:
+
+```
+$ npm i --save-dev intl
+```
+
+Run `mocha` and auto-polyfill the runtime if needed:
+
+```
+$ mocha --require intl --recursive test/
+```
+
+#### Browser
+
+You can either load the polyfill in the browser from `node_modules` or use the [polyfill.io](https://cdn.polyfill.io/v2/docs/) service from the Financial Times:
+
+```html
+<script src="https://cdn.polyfill.io/v2/polyfill.min.js?features=Intl,Intl.~locale.en-US"></script>
+```
+
+### Karma
+
+If you're using [Karma](https://karma-runner.github.io/) as your test runner and need to test in an older browser or [PhantomJS](http://phantomjs.org/) you can use [**karma-intl-shim**](https://github.com/walmartlabs/karma-intl-shim) created by Walmart Labs.
+
 ## Shallow Rendering
 
 React's `react-addons-test-utils` package contains a [shallow rendering](http://facebook.github.io/react/docs/test-utils.html#shallow-rendering) feature which you might use to test your app's React components. If a component you're trying to test using `ReactShallowRenderer` uses React Intl — specifically `injectIntl()` — you'll need to do extra setup work because React Intl components expect to be nested inside an `<IntlProvider>`.
@@ -84,7 +121,7 @@ import React from 'react';
 import {createRenderer} from 'react-addons-test-utils';
 import {
     IntlProvider,
-    FormattedRelative
+    FormattedRelative,
 } from 'react-intl';
 import RelativeDate from '../relative-date';
 
@@ -123,5 +160,3 @@ describe('<RelativeDate>', function () {
     });
 });
 ```
-
-**Note:** If you're using PhantomJS to test you may need to install an Intl shim as PhantomJS does not come packaged with the API by default. A karma solution can be found here: [karma-intl-shim](https://github.com/walmartlabs/karma-intl-shim), 
