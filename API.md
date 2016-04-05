@@ -273,7 +273,7 @@ React Intl provides two functions to format numbers:
 - [`formatNumber`](#formatnumber)
 - [`formatPlural`](#formatplural)
 
-These APIs are used by their corresponding `<FormattedNumber>`, and `<FormattedPlural>` components and can be [injected](#injectintl) into your component via its `props`.
+These APIs are used by their corresponding [`<FormattedNumber>`](https://github.com/yahoo/react-intl/wiki/Components#formattednumber), and [`<FormattedPlural>`](https://github.com/yahoo/react-intl/wiki/Components#formattedplural) components and can be [injected](#injectintl) into your component via its `props`.
 
 #### `formatNumber`
 
