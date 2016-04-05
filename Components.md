@@ -1,23 +1,28 @@
+React Intl has a set of React components that provide a declarative way to setup an i18n context and format dates, numbers, and strings for display in a web UI. The components render React elements by building on React Intl's imperative [API](API).
+
 - [Why Components?](#why-components)
-- [React Intl Components](#react-intl-components)
-  - [Intl Provider Component](#intl-provider-component)
-  - [Date Formatting Components](#date-formatting-components)
-  - [Number Formatting Components](#number-formatting-components)
-  - [String Formatting Components](#string-formatting-components)
+- [Intl Provider Component](#intl-provider-component)
+- [Date Formatting Components](#date-formatting-components)
+- [Number Formatting Components](#number-formatting-components)
+- [String Formatting Components](#string-formatting-components)
 
 ## Why Components?
-[answer: https://github.com/yahoo/react-intl/issues/117]
 
-## React Intl Components
+Beyond providing an idiomatic-React way of integrating internationalization into a React app, the `<Formatted*>` components have some benefits over always using the imperative API directly:
 
-_something about them being rendered to elements._
+- Render React elements that seamlessly compose with other React components.
+- Support rich-text string/message formatting in `<FormattedMessage>`.
+- Implement advanced features like `<FormattedRelative>`'s updating over time.
+- Implement `shouldComponentUpdate` to avoid costly formatting operations.
+- Provide Prop Type warnings for formatting options.
 
-### Intl Provider Component
+## Intl Provider Component
 
-#### `<IntlProvider>`
+### `<IntlProvider>`
 
 
-### Date Formatting Components
+
+## Date Formatting Components
 
 React Intl provides three components to format dates:
 
@@ -47,7 +52,7 @@ type DateTimeFormatOptions = {
 };
 ```
 
-#### `<FormattedDate>`
+### `<FormattedDate>`
 
 This component uses the [`formatDate`](API#formatdate) and [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) APIs and has `props` that correspond to the `DateTimeFormatOptions` specified above.
 
@@ -70,7 +75,7 @@ By default `<FormattedDate>` will render the formatted date into a `<span>`. If 
 <span>4/5/2016</span>
 ```
 
-#### `<FormattedTime>`
+### `<FormattedTime>`
 
 This component uses the [`formatTime`](API#formattime) and [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) APIs and has `props` that correspond to the `DateTimeFormatOptions` specified above, with the following defaults:
 
@@ -100,7 +105,7 @@ By default `<FormattedTime>` will render the formatted time into a `<span>`. If 
 <span>1:09 AM</span>
 ```
 
-#### `<FormattedRelative>`
+### `<FormattedRelative>`
 
 This component uses the [`formatRelative`](API#formatrelative) API and has `props` that correspond to the following relative formatting options:
 
@@ -142,14 +147,14 @@ By default `<FormattedRelative>` will render the formatted relative time into a 
 
 **Note:** You can adjust the maximum interval that the component will re-render by setting the `updateInterval` in `ms`. A falsy value will turn off auto-updating. The updating is smart and will schedule the next update for the next _interesting moment_.
 
-### Number Formatting Components
+## Number Formatting Components
 
 React Intl provides two components to format numbers:
 
 - [`<FormattedNumber>`](#formattednumber)
 - [`<FormattedPlural>`](#formattedplural)
 
-#### `<FormattedNumber>`
+### `<FormattedNumber>`
 
 This component uses the [`formatNumber`](API#formatnumber) and [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) APIs and has `props` that correspond to the following number formatting options:
 
@@ -191,7 +196,7 @@ By default `<FormattedNumber>` will render the formatted number into a `<span>`.
 <span>1,000</span>
 ```
 
-#### `<FormattedPlural>`
+### `<FormattedPlural>`
 
 This component uses the [`formatPlural`](API#formatplural) API and has `props` that correspond to the following plural formatting options:
 
@@ -231,7 +236,7 @@ By default `<FormattedPlural>` will select a [plural category](http://www.unicod
 <span>messages</span>
 ```
 
-### String Formatting Components
+## String Formatting Components
 
 React Intl provides two components to format strings:
 
@@ -240,7 +245,7 @@ React Intl provides two components to format strings:
 
 It is recommended that use you `<FormattedMessage>` because it provides greater rich-text formatting features while also being more performant. `<FormattedHTMLMessage>` is provided for apps that have a legacy external strings which contain HTML.
 
-#### Message Syntax
+### Message Syntax
 
 String/Message formatting is a paramount feature of React Intl and it builds on [ICU Message Formatting](http://userguide.icu-project.org/formatparse/messages) by using the [ICU Message Syntax](http://formatjs.io/guides/message-syntax/). This message syntax allows for simple to complex messages to defined, translated, and then formatted at runtime.
 
@@ -260,7 +265,7 @@ Hello, {name}, you have {itemCount, plural,
 
 **See:** The [Message Syntax Guide](http://formatjs.io/guides/message-syntax/) on the [FormatJS website](http://formatjs.io/).
 
-#### Message Descriptor
+### Message Descriptor
 
 React Intl has a Message Descriptor concept which is used to define your app's default messages/strings. `<FormattedMessage>` and `<FormattedHTMLMessage>` have props which correspond to a Message Descriptor. The Message Descriptors work very well for providing the data necessary for having the strings/messages translated, and they contain the following properties:
 
@@ -280,7 +285,7 @@ A common practice is to use the [`defineMessages`](API#definemessages) API to de
 
 **Note:** The [babel-plugin-react-intl](https://github.com/yahoo/babel-plugin-react-intl) package can be used to extract Message Descriptors defined in JavaScript source files.
 
-#### Message Formatting Fallbacks
+### Message Formatting Fallbacks
 
 The message formatting APIs go the extra mile to provide fallbacks for the common situations where formatting fails; at the very least a non-empty string should always be returned. Here's the message formatting fallback algorithm:
 
@@ -290,7 +295,7 @@ The message formatting APIs go the extra mile to provide fallbacks for the commo
 4. Fallback to `defaultMessage` source.
 5. Fallback to the literal message `id`.
 
-#### `<FormattedMessage>`
+### `<FormattedMessage>`
 
 This component uses the [`formatMessage`](API#formatmessage) API and has `props` that correspond a [Message Descriptor](#messagedescriptor).
 
@@ -342,7 +347,7 @@ By default `<formattedMessage>` will render the formatted string into a `<span>`
 
 This allows messages to still be defined as a plain string _without_ HTML — making it easier for it to be translated. At runtime, React will also optimize this by only re-rendering the variable parts of the message when they change. In the above example, if the user changed to their name, React would only need to update the contents of the `<b>` element.
 
-#### `<FormattedHTMLMessage>`
+### `<FormattedHTMLMessage>`
 
 **Note:** This component is provided for apps that have a legacy external strings which contain HTML, but is not recommended, use [`<FormattedMessage>`](#formattedmessage) instead, if you can.
 
