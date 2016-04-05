@@ -1,14 +1,14 @@
 ## 2.0.0
 
-- [Use React 0.14](#use-react-014)
+- [Use React 0.14 or 15](#use-react-014-or-15)
 - [Update How Locale Data is Added](#update-how-locale-data-is-added)
 - [Remove Intl Mixin](#remove-intl-mixin)
 - [Change How Messages are Formatted](#change-how-messages-are-formatted)
 - [Update How Relative Times are Formatted](#update-how-relative-times-are-formatted)
 
-### Use React 0.14
+### Use React 0.14 or 15
 
-React Intl v2 has a peer dependency on `react@^0.14.0` and now takes advantage of features and changes in React 0.14.
+React Intl v2 has a peer dependency on `react@^0.14.0 || ^15.0.0-0` and now takes advantage of features and changes in React 0.14 and also works with React 15.
 
 ### Update How Locale Data is Added
 
