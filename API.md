@@ -1,4 +1,4 @@
-There are a few API layers that React Intl provides and is built on. When using React Intl you'll interacting with its API (documented here) and its React [components](https://github.com/yahoo/react-intl/wiki/Components).
+There are a few API layers that React Intl provides and is built on. When using React Intl you'll interacting with its API (documented here) and its React [components](Components).
 
 1. [ECMAScript Internationalization API](#ecmascript-internationalization-api)
 2. [FormatJS Internationalization Formatters](#formatjs-internationalization-formatters)
@@ -165,7 +165,7 @@ React Intl provides three functions to format dates:
 - [`formatTime`](#formattime)
 - [`formatRelative`](#formatrelative)
 
-These APIs are used by their corresponding `<FormattedDate>`, `<FormattedTime>`, and `<FormattedRelative>` components and can be [injected](#injectintl) into your component via its `props`.
+These APIs are used by their corresponding [`<FormattedDate>`](Components#formatteddate), [`<FormattedTime>`](Components#formattedtime), and [`<FormattedRelative>`](Components#formattedrelative) components and can be [injected](#injectintl) into your component via its `props`.
 
 Each of these APIs support custom named formats via their `format` option which can be specified on `<IntlProvider>`. Both `formatDate` and `formatTime` use [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) which allows them to provide the following formatting options:
 
@@ -434,10 +434,10 @@ function formatHTMLMessage(
 ): string;
 ```
 
-**Note:** This API is provided to format legacy string message that contain HTML, but is not recommended, use [`<FormattedMessage>`](https://github.com/yahoo/react-intl/wiki/Components) instead.
+**Note:** This API is provided to format legacy string message that contain HTML, but is not recommended, use [`<FormattedMessage>`](Components) instead.
 
 ## React Intl Components
 
 The React components provided by React Intl allow for a declarative, idiomatic-React way of providing internationalization configuration and format dates, numbers, and strings/messages in your app.
 
-**See:** The [Components](https://github.com/yahoo/react-intl/wiki/Components) page.
+**See:** The [Components](Components) page.

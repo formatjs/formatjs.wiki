@@ -39,7 +39,7 @@ React Intl provides two components to format numbers:
 
 #### `<FormattedNumber>`
 
-This component uses the [`formatNumber`](https://github.com/yahoo/react-intl/wiki/API#formatnumber) and [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) APIs and has `props` that correspond to the following number formatting options:
+This component uses the [`formatNumber`](API#formatnumber) and [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat) APIs and has `props` that correspond to the following number formatting options:
 
 ```js
 type NumberFormatOptions = {
@@ -81,7 +81,7 @@ By default `<FormattedNumber>` will render the formatted number into a `<span>`.
 
 #### `<FormattedPlural>`
 
-This component uses the [`formatPlural`](https://github.com/yahoo/react-intl/wiki/API#formatplural) API and has `props` that correspond to the following plural formatting options:
+This component uses the [`formatPlural`](API#formatplural) API and has `props` that correspond to the following plural formatting options:
 
 ```js
 type PluralFormatOptions = {
