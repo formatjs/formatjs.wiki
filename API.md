@@ -434,7 +434,7 @@ function formatHTMLMessage(
 ): string;
 ```
 
-**Note:** This API is provided to format legacy string message that contain HTML, but is not recommended, use [`<FormattedMessage>`](Components) instead.
+**Note:** This API is provided to format legacy string message that contain HTML, but is not recommended, use [`<FormattedMessage>`](Components#formattedmessage) instead.
 
 ## React Intl Components
 
