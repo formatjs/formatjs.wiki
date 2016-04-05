@@ -292,7 +292,7 @@ The message formatting APIs go the extra mile to provide fallbacks for the commo
 
 #### `<FormattedMessage>`
 
-This component uses the [`formatMessage`](API#formatmessage) API and has `props` that correspond a [Message Descriptor][#messagedescriptor].
+This component uses the [`formatMessage`](API#formatmessage) API and has `props` that correspond a [Message Descriptor](#messagedescriptor).
 
 **Props Types:**
 ```js
@@ -303,7 +303,7 @@ props: MessageDescriptor & {
 }
 ```
 
-By default `<formattedMessage>` will render the formatted string into a `<span>`. If you need to customize rendering, you can either wrap it with another React element (recommended), specifiy a different `tagName` (e.g., `'div'`), or pass a function as the child.
+By default `<formattedMessage>` will render the formatted string into a `<span>`. If you need to customize rendering, you can either wrap it with another React element (recommended), specify a different `tagName` (e.g., `'div'`), or pass a function as the child.
 
 **Example:**
 ```js
