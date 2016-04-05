@@ -96,8 +96,8 @@ React Intl provides an API to _inject_ the imperative formatting API into a Reac
 function injectIntl(
     WrappedComponent: ReactClass,
     options?: {
-        intlPropName: string = 'intl',
-        withRef: boolean = false,
+        intlPropName?: string = 'intl',
+        withRef?: boolean = false,
     }
 ): ReactClass;
 ```
@@ -196,7 +196,7 @@ type DateTimeFormatOptions = {
 ```js
 function formatDate(
     value: any,
-    options?: DateTimeFormatOptions & {format: string}
+    options?: DateTimeFormatOptions & {format?: string}
 ): string;
 ```
 
@@ -215,7 +215,7 @@ formatDate(Date.now(), {
 ```js
 function formatTime(
     value: any,
-    options?: DateTimeFormatOptions & {format: string}
+    options?: DateTimeFormatOptions & {format?: string}
 ): string;
 ```
 
@@ -237,13 +237,16 @@ formatTime(Date.now()); // "4:03 PM"
 
 ```js
 type RelativeFormatOptions = {
-    style: 'best fit' | 'numeric' = 'best fit',
-    units: 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year',
+    style?: 'best fit' | 'numeric' = 'best fit',
+    units?: 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year',
 };
 
 function formatRelative(
     value: any,
-    options?: RelativeFormatOptions & {format: string, now: any}
+    options?: RelativeFormatOptions & {
+        format?: string,
+        now?: any
+    }
 ): string;
 ```
 
@@ -296,7 +299,7 @@ type NumberFormatOptions = {
 
 function formatNumber(
     value: any,
-    options?: NumberFormatOptions & {format: string}
+    options?: NumberFormatOptions & {format?: string}
 ): string;
 ```
 
@@ -312,7 +315,7 @@ formatNumber(1000, {style: 'currency', currency: 'USD'}); // $1,000
 
 ```js
 type PluralFormatOptions = {
-    style: 'cardinal' | 'ordinal' = 'cardinal',
+    style?: 'cardinal' | 'ordinal' = 'cardinal',
 };
 
 function formatPlural(
