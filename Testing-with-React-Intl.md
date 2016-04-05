@@ -1,5 +1,6 @@
 - [`Intl` Polyfill](#intl-polyfill)
 - [Shallow Rendering](#shallow-rendering)
+- [Enzyme](#enzyme)
 
 ## `Intl` Polyfill
 
@@ -160,3 +161,7 @@ describe('<RelativeDate>', function () {
     });
 });
 ```
+
+## Enzyme
+
+_**TODO:** Write docs for testing with AirBnB's_ [_Enzyme_](http://airbnb.io/enzyme/) _testing framework. If you're doing this, please feel free to contribute docs!_
