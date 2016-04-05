@@ -19,16 +19,128 @@ _something about them being rendered to elements._
 
 ### Date Formatting Components
 
+React Intl provides three components to format dates:
+
 - [`<FormattedDate>`](#formatteddate)
 - [`<FormattedTime>`](#formattedtime)
 - [`<FormattedRelative>`](#formattedrelative)
 
+Both `<FormattedDate>` and `<FormattedTime>` use [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) which allows them to provide the following formatting options:
+
+```js
+type DateTimeFormatOptions = {
+    localeMatcher: 'best fit' | 'lookup' = 'best fit',
+    formatMatcher: 'basic' | 'best fit' = 'best fit',
+
+    timeZone: string,
+    hour12  : boolean,
+
+    weekday     : 'narrow' | 'short' | 'long',
+    era         : 'narrow' | 'short' | 'long',
+    year        : 'numeric' | '2-digit',
+    month       : 'numeric' | '2-digit' | 'narrow' | 'short' | 'long',
+    day         : 'numeric' | '2-digit',
+    hour        : 'numeric' | '2-digit',
+    minute      : 'numeric' | '2-digit',
+    second      : 'numeric' | '2-digit',
+    timeZoneName: 'short' | 'long',
+};
+```
+
 #### `<FormattedDate>`
+
+This component uses the [`formatDate`](API#formatdate) and [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) APIs and has `props` that correspond to the `DateTimeFormatOptions` specified above.
+
+**Props Types:**
+```js
+props: DateTimeFormatOptions & {
+    value: any,
+    format?: string,
+    children?: (formattedDate: string) => ReactElement,
+}
+```
+
+By default `<FormattedDate>` will render the formatted date into a `<span>`. If you need to customize rendering, you can either wrap it with another React element (recommended), or pass a function as the child.
+
+**Example:**
+```js
+<FormattedDate value={new Date(1459832991883)}/>
+```
+```html
+<span>4/5/2016</span>
+```
 
 #### `<FormattedTime>`
 
+This component uses the [`formatTime`](API#formattime) and [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) APIs and has `props` that correspond to the `DateTimeFormatOptions` specified above, with the following defaults:
+
+```js
+{
+    hour: 'numeric',
+    minute: 'numeric',
+}
+```
+
+**Props Types:**
+```js
+props: DateTimeFormatOptions & {
+    value: any,
+    format?: string,
+    children?: (formattedDate: string) => ReactElement,
+}
+```
+
+By default `<FormattedTime>` will render the formatted time into a `<span>`. If you need to customize rendering, you can either wrap it with another React element (recommended), or pass a function as the child.
+
+**Example:**
+```js
+<FormattedTime value={new Date(1459832991883)}/>
+```
+```html
+<span>1:09 AM</span>
+```
+
 #### `<FormattedRelative>`
 
+This component uses the [`formatRelative`](API#formatrelative) API and has `props` that correspond to the following relative formatting options:
+
+```js
+type RelativeFormatOptions = {
+    style?: 'best fit' | 'numeric' = 'best fit',
+    units?: 'second' | 'minute' | 'hour' | 'day' | 'month' | 'year',
+};
+```
+
+**Prop Types:**
+```js
+props: RelativeFormatOptions & {
+    value: any,
+    format?: string,
+    updateInterval?: number,
+    initialNow?: any,
+    children?: (formattedDate: string) => ReactElement,
+}
+```
+
+By default `<FormattedRelative>` will render the formatted relative time into a `<span>`, **and update it a maximum of every 10 seconds**. If you need to customize rendering, you can either wrap it with another React element (recommended), or pass a function as the child.
+
+**Example:**
+```js
+<FormattedRelative value={Date.now()}/>
+```
+```html
+<span>now</span>
+```
+…10 seconds later:
+```html
+<span>10 seconds ago</span>
+```
+…60 seconds later:
+```html
+<span>1 minute ago</span>
+```
+
+**Note:** You can adjust the maximum interval that the component will re-render by setting the `updateInterval` in `ms`. A falsy value will turn off auto-updating. The updating is smart and will schedule the next update for the next _interesting moment_.
 
 ### Number Formatting Components
 
