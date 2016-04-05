@@ -1,1 +1,0 @@
-[React Intl v1](http://formatjs.io/react/)
