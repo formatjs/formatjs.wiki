@@ -112,7 +112,7 @@ import {injectIntl, intlShape, FormattedRelative} from 'react-intl';
 
 const Component = ({date, intl}) => (
     <span title={intl.formatDate(date)}>
-        <FormattedRelative value={date} />
+        <FormattedRelative value={date}/>
     </span>
 );
 

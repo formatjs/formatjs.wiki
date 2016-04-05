@@ -78,7 +78,7 @@ describe('<ShortDate>', function () {
         const renderer = createRenderer();
         const date = new Date();
 
-        renderer.render(<ShortDate date={date} />);
+        renderer.render(<ShortDate date={date}/>);
         expect(renderer.getRenderOutput()).toEqualJSX(
             <FormattedDate
                 value={date}
@@ -99,7 +99,7 @@ import {injectIntl, FormattedRelative} from 'react-intl';
 
 const RelativeDate = (props) => (
     <span title={props.intl.formatDate(props.value)}>
-        <FormattedRelative value={props.value} />
+        <FormattedRelative value={props.value}/>
     </span>
 );
 
@@ -154,7 +154,7 @@ describe('<RelativeDate>', function () {
         // values will differ based on the timezone where the test is running.
         expect(renderer.getRenderOutput()).toEqualJSX(
             <span title={intl.formatDate(date)}>
-                <FormattedRelative value={date} />
+                <FormattedRelative value={date}/>
             </span>
         );
     });

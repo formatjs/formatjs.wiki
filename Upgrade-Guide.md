@@ -60,7 +60,7 @@ import {IntlProvider} from 'react-intl';
 
 ReactDOM.render(
     <IntlProvider locale='en'>
-        <App />
+        <App/>
     </IntlProvider>,
     document.getElementById('container')
 );
@@ -101,7 +101,7 @@ const RelativeTime = ({date, intl}) => {
             datetime={`${year}-${to2Digits(month)}-${to2Digits(day)}`}
             title={formattedDate}
         >
-            <FormattedRelative value={date} />
+            <FormattedRelative value={date}/>
         </time>
     );
 };
@@ -216,12 +216,12 @@ A new feature has been added to [`<FormattedRelative>`](https://github.com/yahoo
 
 **1.0:**
 ```js
-<FormattedRelative value={date} now={otherDate} />
+<FormattedRelative value={date} now={otherDate}/>
 ```
 
 **2.0:**
 ```js
-<FormattedRelative value={date} initialNow={otherDate} />
+<FormattedRelative value={date} initialNow={otherDate}/>
 ```
 
 **Note:** The [`<IntlProvider>`](https://github.com/yahoo/react-intl/wiki/Components#intlprovider) component also has a `initialNow` prop which can be assigned a value to stabilize the "now" reference time for _all_ [`<FormattedRelative>`](https://github.com/yahoo/react-intl/wiki/Components#formattedrelative) instances. This is useful for universal/isomorphic apps to proper React checksums between the server and client initial render.
