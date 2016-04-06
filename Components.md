@@ -18,9 +18,68 @@ Beyond providing an idiomatic-React way of integrating internationalization into
 
 ## Intl Provider Component
 
+React Intl uses the provider pattern to scope an i18n context to a tree of components. This allows configuration like the current locale and set of translated strings/messages to be proved at the root of a component tree and made available to the `<Formatted*>` components. This is the same concept as what Flux frameworks like [Redux](http://redux.js.org/) use to provide access to a store within a component tree.
+
+**All apps using React Intl must use the `<IntlProvider>` component.**
+
 ### `<IntlProvider>`
 
+This component is used to setup the i18n context for a tree. Usually, this component will wrap an app's root component so that the entire app will be within the configured i18n context. The following are the i18n configuration props that can be set:
 
+```js
+type IntlConfig = {
+    locale?: string,
+    formats?: object,
+    messages?: {[id: string]: string},
+
+    defaultLocale?: string = 'en',
+    defaultFormats?: object = {},
+};
+```
+
+`locale`, `formats`, and `messages` are for the user's current locale and what the app should be rendered in. While `defaultLocale` and `defaultFormats` are for fallbacks or during development and represent the app's default. Notice how there is no `defaultMessages`, that's because each [Message Descriptor](#messagedescriptor) provides a `defaultMessage`.
+
+These configuration props are combined with the `<IntlProvider>`'s component-specific props:
+
+**Prop Types:**
+```js
+props: IntlConfig & {
+    children: ReactElement,
+    initialNow?: any,
+}
+```
+
+`initialNow` should be set for universal/isomorphic apps. This value should be capture on the server before the app is rendered and transmitted to the client to use at its `initialNow` as well. This stabilizes the "current time" for the initial rendering of the app, which affects relative time formatting.
+
+Finally, a **single child** element _must_ be supplied to `<IntlProvider>`.
+
+**Example:**
+```js
+const App = ({importantDate}) => (
+    <div>
+        <FormattedDate
+            value={importantDate}
+            year='numeric'
+            month='long'
+            day='numeric'
+            weekday='long'
+        />
+    </div>
+);
+
+ReactDOM.render(
+    <IntlProvider locale={navigator.language}>
+        <App importantDate={new Date(1459913574887)}/>
+    </IntlProvider>,
+    document.getElementById('container')
+);
+```
+Assuming `navigator.language` is `"fr"`:
+```html
+<div><span>mardi 5 avril 2016</span></div>
+```
+
+**Note:** Nested `<IntlProvider>` components can be used to provide a different, or modified i18n context to a subtree of the app. In these cases, the nested `<IntlProvider>` will inherit from its nearest ancestor `<IntlProvider>`. A nested strategy can be employed to provide a subset of translations to a subtree. See: [Nested Example app](https://github.com/yahoo/react-intl/tree/master/examples/nested)
 
 ## Date Formatting Components
 
