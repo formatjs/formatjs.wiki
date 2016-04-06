@@ -363,7 +363,7 @@ This component uses the [`formatMessage`](API#formatmessage) API and has `props`
 props: MessageDescriptor & {
     values?: object,
     tagName?: string,
-    children?: (formattedMessage: Array<ReactElement>) => ReactElement,
+    children?: (...formattedMessage: Array<ReactElement>) => ReactElement,
 }
 ```
 
