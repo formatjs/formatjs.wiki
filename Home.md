@@ -54,6 +54,16 @@ The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distrib
 import englishLocaleData from 'react-intl/locale-data/en';
 ```
 
+#### Module Bundlers
+
+We've made React Intl work well with module bundlers like: Browserify, Webpack, or Rollup which can be used to bundle React Intl for the browser:
+
+- The `"browser"` field in `package.json` is specified so that only English locale data is included when bundling. This way when using the `"main"` module in Node all locale data is loaded, but ignored when bundled for the browser.
+
+- An ES6 version of React Intl is provided as `"jsnext:main"` in `package.json` and can be used Rollup.
+
+- Development-time warnings are wrapped with `process.env.NODE_ENV !== 'production'`, this allows you to specify `NODE_ENV` when bundling and minifiying to have these code blocks removed.
+
 ### The React Intl Module
 
 Whether you use the ES6, CommonJS, or UMD version of React Intl, they all provide the same named exports:
