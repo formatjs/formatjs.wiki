@@ -9,6 +9,7 @@
 - [Intro Guides](#intro-guides)
 - [I18n in JavaScript](#i18n-in-javascript)
 - [The `react-intl` Package](#the-react-intl-package)
+  - [Module Bundlers](#module-bundlers)
 - [The React Intl Module](#the-react-intl-module)
 - [Loading Locale Data](#loading-locale-data)
 
