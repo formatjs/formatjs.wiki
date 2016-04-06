@@ -1,2 +1,2 @@
 ## Getting Started
-[todo]
+_**TODO:** Write this section._
