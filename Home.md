@@ -3,6 +3,7 @@
 - [Getting Started](#getting-started)
 - [Core Concepts](#core-concepts)
 - [Example Apps](#example-apps)
+- [API Reference](#api-reference)
 
 ## Getting Started
 
@@ -146,3 +147,11 @@ _**TODO:** Add details for each of these:_
 ## Examples Apps
 
 There are several [**runnable example apps**](https://github.com/yahoo/react-intl/tree/master/examples) in this Git repo. These are a great way to see React Intl's [core concepts](#core-concepts) in action in simplified applications.
+
+## API Reference
+
+There are a few API layers that React Intl provides and is built on. When using React Intl you'll interacting with `Intl` built-ins, React Intl's API, and its React components:
+
+- [Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) buit-in to JavaScript
+- [React Intl API](API)
+- [React Intl Components](Components)
