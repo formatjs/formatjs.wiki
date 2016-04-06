@@ -71,7 +71,7 @@ Whether you use the ES6, CommonJS, or UMD version of React Intl, they all provid
 - [`FormattedMessage`](Components#formattedmessage)
 - [`FormattedHTMLMessage`](Components#formattedhtmlmessage)
 
-When using the UMD version of React Intl _without_ a module system, it will expect `react` to exist on the global variable: __`React`__, and put the above named exports on the global variable: __`ReactIntl`__.
+**Note:** When using the UMD version of React Intl _without_ a module system, it will expect `react` to exist on the global variable: __`React`__, and put the above named exports on the global variable: __`ReactIntl`__.
 
 ### Loading Locale Data
 
