@@ -1,6 +1,7 @@
 - [`Intl` Polyfill](#intl-polyfill)
 - [Shallow Rendering](#shallow-rendering)
 - [Enzyme](#enzyme)
+- [Jest](#jest)
 
 ## `Intl` Polyfill
 
@@ -165,3 +166,7 @@ describe('<RelativeDate>', function () {
 ## Enzyme
 
 _**TODO:** Write docs for testing with AirBnB's_ [_Enzyme_](http://airbnb.io/enzyme/) _testing framework. If you're doing this, please feel free to contribute docs!_
+
+## Jest
+
+_**TODO:** Write docs for testing with Facebook's_ [_Jest_](https://facebook.github.io/jest/) _testing framework. If you're doing this, please feel free to contribute docs!_
