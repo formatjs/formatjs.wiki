@@ -227,7 +227,7 @@ _**TODO:** Add details for each of these:_
 - Message Syntax
 - Defining default messages for extraction
 
-## Examples Apps
+## Example Apps
 
 There are several [**runnable example apps**](https://github.com/yahoo/react-intl/tree/master/examples) in this Git repo. These are a great way to see React Intl's [core concepts](#core-concepts) in action in simplified applications.
 
