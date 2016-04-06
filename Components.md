@@ -8,7 +8,7 @@ React Intl has a set of React components that provide a declarative way to setup
 
 ## Why Components?
 
-Beyond providing an idiomatic-React way of integrating internationalization into a React app, the `<Formatted*>` components have some benefits over always using the imperative API directly:
+Beyond providing an idiomatic-React way of integrating internationalization into a React app, and the `<Formatted*>` components have benefits over always using the imperative API directly:
 
 - Render React elements that seamlessly compose with other React components.
 - Support rich-text string/message formatting in `<FormattedMessage>`.

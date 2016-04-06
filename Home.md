@@ -15,6 +15,8 @@
 - [Loading Locale Data](#loading-locale-data)
   - [Locale Data in Node.js](#locale-data-in-nodejs)
   - [Locale Data in Browsers](#locale-data-in-browsers)
+- [Creating an I18n Context](#creating-an-i18n-context)
+- [Formatting Data](#formatting-data)
 
 ### Intro Guides
 
@@ -131,6 +133,87 @@ If your app supports many locales, you can also dynamically load the locale data
 ```
 
 **Note:** Since `ReactIntl` and `ReactIntlLocaleData` are separate global variables they are decoupled and this means you could set the `async` attribute on the `<script src="">` scripts.
+
+### Creating an I18n Context
+
+Now with React Intl and its locale data loaded an i18n context can be created for your React app.
+
+React Intl uses the provider pattern to scope an i18n context to a tree of components. This allows configuration like the current locale and set of translated strings/messages to be proved at the root of a component tree and made available to the `<Formatted*>` components. This is the same concept as what Flux frameworks like [Redux](http://redux.js.org/) use to provide access to a store within a component tree.
+
+**All apps using React Intl must use the [`<IntlProvider>` component](Components#intlprovider).**
+
+The most common usage is to wrap your root React component with `<IntlProvider>` and configure it with the user's current locale and the corresponding translated strings/messages:
+
+```js
+ReactDOM.render(
+    <IntlProvider
+        locale={usersLocale}
+        messages={translationsForUsersLocale}
+    >
+        <App/>
+    </IntlProvider>,
+    document.getElementById('container')
+);
+```
+
+**See:** The [__`<IntlProvider>` docs__](Components#intlprovider) for more details.
+
+### Formatting Data
+
+React Intl has two ways to format data, through [React components](Components) and its [API](API). The components provide an idiomatic-React way of integrating internationalization into a React app, and the `<Formatted*>` components have [benefits](Components#why-components) over always using the imperative API directly. The API should be used when your React component needs to format data to a string value where a React element is not suitable; e.g., a `title` or `aria` attribute, or for side-effect in `componentDidMount`.
+
+React Intl's imperative API is accessed via [__`injectIntl`__](API#injectintl), a High-Order Component (HOC) factory. It will wrap the passed-in React component with another React component which provides the imperative formatting API into the wrapped component via its `props`. (This is similar to the connect-to-stores pattern found in many Flux implementations.)
+
+Here's an example using `<IntlProvider>`, `<Formatted*>` components, and the imperative API to setup an i18n context and format data:
+
+```js
+import React, {PropTypes} from 'react';
+import ReactDOM from 'react-dom';
+import {
+    injectIntl,
+    IntlProvider,
+    FormattedRelative,
+} from 'react-intl';
+
+const PostDate = injectIntl(({date, intl}) => (
+    <span title={intl.formatDate(date)}>
+        <FormattedRelative value={date}/>
+    </span>
+));
+
+const App = ({post}) => (
+    <div>
+        <h1>{post.title}</h1>
+        <p><PostDate date={post.date}/></p>
+        <div>{post.body}</div>
+    </div>
+);
+
+ReactDOM.render(
+    <IntlProvider locale={navigator.language}>
+        <App
+            post={{
+                title: 'Hello, World!',
+                date: new Date(1459913574887),
+                body: 'Amazing content.',
+            }}
+        />
+    </IntlProvider>,
+    document.getElementById('container')
+);
+```
+Assuming `navigator.language` is `"en-us"`:
+```html
+<div>
+    <h1>Hello, World!</h1>
+    <p><span title="4/5/2016">yesterday</span></p>
+    <div>
+        Amazing content.
+    </div>
+</div>
+```
+
+**See:** The [__API docs__](API) and [__Component docs__](Components) for more details.
 
 ## Core Concepts
 
