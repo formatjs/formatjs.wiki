@@ -12,6 +12,8 @@
   - [Module Bundlers](#module-bundlers)
 - [The React Intl Module](#the-react-intl-module)
 - [Loading Locale Data](#loading-locale-data)
+  - [Locale Data in Node.js](#locale-data-in-nodejs)
+  - [Locale Data in Browsers](#locale-data-in-browsers)
 
 ### Intro Guides
 
@@ -30,7 +32,7 @@ For older browsers and Node you might need to polyfill the `Intl` APIs. The [Run
 
 - For older browsers (and current Safari) we recommend using the [`intl`](https://www.npmjs.com/package/intl) package on npm. Which can be used via [npmcdn](https://npmcdn.com/) or [polyfill.io](http://cdn.polyfill.io/v2/docs/).
 
-- By default Node only ships with English locale data. You can however [build a Node binary with all locale data](https://github.com/nodejs/node/wiki/Intl). We recommend doing this if you control the container your Node app runs in, otherwise you'll want to [polyfill `Intl` in Node](http://formatjs.io/guides/runtime-environments/#server).
+- By default Node only ships with basic English locale data. You can however [build a Node binary with all locale data](https://github.com/nodejs/node/wiki/Intl). We recommend doing this if you control the container your Node app runs in, otherwise you'll want to [polyfill `Intl` in Node](http://formatjs.io/guides/runtime-environments/#server).
 
 - When polyfilling `Intl` in a browser, you'll want to dynamically load the locale data for the current user's locale. The Intl polyfill contains this data as separate `.js` files from the core implementation. In Node, the polyfill loads all locale data into memory by default.
 
@@ -59,7 +61,7 @@ import englishLocaleData from 'react-intl/locale-data/en';
 
 We've made React Intl work well with module bundlers like: Browserify, Webpack, or Rollup which can be used to bundle React Intl for the browser:
 
-- The `"browser"` field in `package.json` is specified so that only English locale data is included when bundling. This way when using the `"main"` module in Node all locale data is loaded, but ignored when bundled for the browser.
+- The `"browser"` field in `package.json` is specified so that only basic English locale data is included when bundling. This way when using the `"main"` module in Node all locale data is loaded, but ignored when bundled for the browser.
 
 - An ES6 version of React Intl is provided as `"jsnext:main"` in `package.json` and can be used Rollup.
 
@@ -86,11 +88,48 @@ Whether you use the ES6, CommonJS, or UMD version of React Intl, they all provid
 
 ### Loading Locale Data
 
-_**TODO:** Add details for each of these:_
+React Intl relies on locale data to support its plural and relative-time formatting features. This locale data is split out from the main library because it's 39KB gz, and instead grouped per **language**; e.g., `en.js`, `fr.js`, `zh.js`, etc.
 
-- Node vs Browser
-- `ReactIntlLocaleData`
-- `addLocaleData()` API
+If you are targeting browsers are Node which don't have the `Intl` APIs built-in, you'll need to polyfill the runtime using the Intl.js polyfill ([See above for details](#i18n-in-javascript).) This polyfill also has its locale data seperated into files that are organized by **locale tag**; e.g., `en-US.js`, `fr.js`, `zh-Hant-TW.js`, etc.
+
+Because of these difference in how the locale data is organized, you'll need to put extra attention on the locale data files available for the Intl.js polyfill and React Intl when loading locale data dynamically.
+
+#### Locale Data in Node.js
+
+When using React Intl in Node.js (same for the Intl.js polyfill), __all locale data will be loaded into memory.__ This makes it easier to write a universal/isomorphic React app with React Intl since you won't have to worry about dynamically loading locale data on the server.
+
+**Note:** As mentioned [above](#module-bundlers), when using Browserify/Webpack/Rollup to bundle React Intl for the browser, only basic English locale data will be included.
+
+#### Locale Data in Browsers
+
+When using React Intl in browsers, it will only contain locale data for basic English by default. __This means you'll need to either bundle locale data with your app code, or dynamically load a [locale data UMD module](#the-react-intl-package) based on the current user's locale.__
+
+React Intl provides an [__`addLocaleData` API__](API#addlocaledata) which can be passed the contents of a locale data module and will register it in its locale data registry.
+
+If your app only supports a few languages, we recommend bundling React Intl's locale data for those languages with your app code as this approach is simpler. Here's an example of an app that supports English, French, and Spanish:
+
+```js
+// app.js
+import {addLocaleData} from 'react-intl';
+import en from 'react-intl/locale-data/en';
+import fr from 'react-intl/locale-data/fr';
+import es from 'react-intl/locale-data/es';
+
+addLocaleData([...en, ...fr, ...es]);
+// ...
+```
+
+If your app supports many locales, you can also dynamically load the locale data needed for the current user's language. This would involve outputting a different HTML document per users which includes a `<script>` to the correct locale data file. When loading a locale data file in a runtime _without_ a module system, it will be added to a global variable: __`ReactIntlLocaleData`__. Here's an example of loading React Intl and locale data for a French user:
+
+```html
+<script src="https://npmcdn.com/react-intl@latest/dist/react-intl.min.js"></script>
+<script src="https://npmcdn.com/react-intl@latest/locale-data/fr.js"></script>
+<script>
+    ReactIntl.addLocaleData(ReactIntlLocaleData.fr);
+</script>
+```
+
+**Note:** Since `ReactIntl` and `ReactIntlLocaleData` are separate global variables they are decoupled and this means you could set the `async` attribute on the `<script src="">` scripts.
 
 ## Core Concepts
 
