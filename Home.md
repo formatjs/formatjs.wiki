@@ -62,7 +62,7 @@ We've made React Intl work well with module bundlers like: Browserify, Webpack, 
 
 - An ES6 version of React Intl is provided as `"jsnext:main"` in `package.json` and can be used Rollup.
 
-- Development-time warnings are wrapped with `process.env.NODE_ENV !== 'production'`, this allows you to specify `NODE_ENV` when bundling and minifiying to have these code blocks removed.
+- Development-time warnings are wrapped with `process.env.NODE_ENV !== 'production'`, this allows you to specify `NODE_ENV` when bundling and minifying to have these code blocks removed.
 
 ### The React Intl Module
 
