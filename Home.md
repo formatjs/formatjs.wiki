@@ -44,7 +44,7 @@ The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distrib
 - [__UMD dev__](https://npmcdn.com/react-intl@latest/dist/react-intl.js):
   bundled dependencies (except `react`), browser or Node, warnings.
 - [__UMD prod__](https://npmcdn.com/react-intl@latest/dist/react-intl.min.js):
-  bundled dependencies (except `react`), browser or Node, no warnings, min.
+  minified, bundled dependencies (except `react`), browser or Node, no warnings.
 - [__UMD Locale Data__](https://npmcdn.com/react-intl@latest/locale-data/):
   grouped by language, browser or node, `index.js` contains all locales.
 
