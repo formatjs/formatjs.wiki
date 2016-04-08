@@ -52,7 +52,7 @@ The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distrib
 - [__UMD prod__](https://npmcdn.com/react-intl@latest/dist/react-intl.min.js):
   minified, bundled dependencies (except `react`), browser or Node, no warnings.
 - [__UMD Locale Data__](https://npmcdn.com/react-intl@latest/locale-data/):
-  grouped by language, browser or node, `index.js` contains all locales.
+  grouped by language, browser or Node, `index.js` contains all locales.
 
 **Note:** React Intl's locale data is in a directory at the package's root. This allows the locale data to be `import`-ed or `require`-d relative to the package. For example:
 
