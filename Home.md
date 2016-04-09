@@ -27,7 +27,7 @@ Internationalizing web apps is an involved and complex task. If you're new to i1
 
 ### I18n in JavaScript
 
-**React Intl uses and builds on the [Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) buit-in to JavaScript.**
+**React Intl uses and builds on the [Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) built-in to JavaScript.**
 
 These APIs are in all modern browsers (except Safari, but it's in the [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/)!) and Node.js since 0.12.
 
