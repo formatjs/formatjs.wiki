@@ -52,7 +52,7 @@ if ('ReactIntlLocaleData' in window) {
 
 #### Update to `<IntlProvider>`
 
-In React Intl v1, you would add the `IntlMixin` to your root component; e.g., `<App>`. Remove the `IntlMixin` and instead wrap your root component with [`<IntlProivder>`](Components#intlprovider):
+In React Intl v1, you would add the `IntlMixin` to your root component; e.g., `<App>`. Remove the `IntlMixin` and instead wrap your root component with [`<IntlProvider>`](Components#intlprovider):
 
 ```js
 import ReactDOM from 'react-dom';
@@ -125,7 +125,7 @@ React Intl v2 introduces a new [**Message Descriptor**](API#message-descriptor) 
 
 #### Flatten `messages` Object
 
-React Intl v2 no longer supports nested `messages` objects, instead the collection of translated string messages passed to [`<IntlProivder>`](Components#intlprovider) must be flat. This is an explicit design choice which simplifies while increasing flexibility. React Intl v2 does not apply any special semantics to strings with dots; e.g., `"namespaced.string_id"`.
+React Intl v2 no longer supports nested `messages` objects, instead the collection of translated string messages passed to [`<IntlProvider>`](Components#intlprovider) must be flat. This is an explicit design choice which simplifies while increasing flexibility. React Intl v2 does not apply any special semantics to strings with dots; e.g., `"namespaced.string_id"`.
 
 Apps using a nested `messages` object structure could use the following function to flatten their object according to React Intl v1's semantics:
 
