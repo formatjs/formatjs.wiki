@@ -374,7 +374,7 @@ By default `<formattedMessage>` will render the formatted string into a `<span>`
 <FormattedMessage
     id='app.greeting'
     description='Greeting to welcome the user to the app'
-    defaultMessage='Hello, {name}!',
+    defaultMessage='Hello, {name}!'
     values={{
         name: 'Eric'
     }}
@@ -394,7 +394,7 @@ By default `<formattedMessage>` will render the formatted string into a `<span>`
 <FormattedMessage
     id='app.greeting'
     description='Greeting to welcome the user to the app'
-    defaultMessage='Hello, {name}!',
+    defaultMessage='Hello, {name}!'
     values={{
         name: <b>Eric</b>
     }}
