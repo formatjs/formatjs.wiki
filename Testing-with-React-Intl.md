@@ -1,5 +1,6 @@
 - [`Intl` Polyfill](#intl-polyfill)
 - [Shallow Rendering](#shallow-rendering)
+- [DOM rendering](#dom-rendering)
 - [Enzyme](#enzyme)
 - [Jest](#jest)
 
@@ -161,6 +162,66 @@ describe('<RelativeDate>', function () {
         );
     });
 });
+```
+
+## DOM rendering
+
+If you use the DOM in your tests, you need to supply the `IntlProvider` context to your components using composition:
+
+```js
+let element = ReactTestUtils.renderIntoDocument(<IntlProvider><MyComponent /></IntlProvider>);
+```
+
+However this means that the `element` reference is now pointing to the `IntlProvider` instead of your component. To retrieve a reference to your wrapped component, you can use "refs" with these changes to the code:
+
+In your component, remember to add `{withRef: true}` when calling `injectIntl()`:
+
+```js
+class MyComponent extends React.Component {
+  ...
+  myClassFn() { ... }
+}
+export default injectIntl(MyComponent, {withRef: true});
+```
+
+In your test, add a "ref" to extract the reference to your tested component:
+
+```js
+let element;
+let root = ReactTestUtils.renderIntoDocument(
+  <IntlProvider><MyComponent ref={(c) => element = c.refs.wrappedInstance} /></IntlProvider>
+);
+```
+
+You can now access the wrapped component instance from `element` like this:
+
+```js
+element.myClassFn();
+```
+
+### Helper function
+
+Since you will have to do this in all your unit tests, you should probably wrap that setup in a `render` function like this:
+
+```js
+function renderWithIntl(element) {
+  let instance;
+
+  ReactTestUtils.renderIntoDocument(
+    <IntlProvider>
+      {React.cloneElement(element, {ref: (c) => instance = c.refs.wrappedInstance})}
+    </IntlProvider>
+  );
+
+  return instance;
+}
+```
+
+You can now use this in your tests like this:
+
+```js
+let element = renderWithIntl(<MyElement>);
+element.myClassFn();
 ```
 
 ## Enzyme
