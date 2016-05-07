@@ -47,7 +47,7 @@ type LocaleData = {
 function addLocaleData(data: LocaleData | Array<LocaleData>): void;
 ```
 
-This function is exported by the `react-intl` package and provides a way to register locale data with the library.
+This function is exported by the `react-intl` package and provides a way to register locale data with the library. The locale data added with this function supports plural and relative-time formatting features as described in [Loading Locale Data](https://github.com/yahoo/react-intl/wiki#loading-locale-data).
 
 ```js
 import {addLocaleData} from 'react-intl';
