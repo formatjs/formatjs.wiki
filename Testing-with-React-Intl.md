@@ -226,7 +226,68 @@ element.myClassFn();
 
 ## Enzyme
 
-_**TODO:** Write docs for testing with AirBnB's_ [_Enzyme_](http://airbnb.io/enzyme/) _testing framework. If you're doing this, please feel free to contribute docs!_
+Testing with Enzyme works in a similar fashion as written above. Your `mount()`ed and `shallow()`ed components will need access to the `intl` context. Below is a helper function which you can import and use to mount your components which make use of any of React-Intl's library (either `<Formatted* />` components or `format*()` methods through `injectIntl`).
+
+### Helper function 
+
+```js
+/**
+ * Components using the react-intl module require access to the intl context.
+ * This is not available when mounting single components in Enzyme.
+ * These helper functions aim to address that and wrap a valid,
+ * English-locale intl context around them.
+ */
+
+import React from 'react';
+import { IntlProvider, intlShape } from 'react-intl';
+import { mount, shallow } from 'enzyme';
+
+// You can pass your messages to the IntlProvider. Optional: remove if unneeded.
+const messages = require('../locales/en'); // en.json
+
+// Create the IntlProvider to retrieve context for wrapping around.
+const intlProvider = new IntlProvider({ locale: 'en', messages }, {});
+const { intl } = intlProvider.getChildContext();
+
+/**
+ * When using React-Intl `injectIntl` on components, props.intl is required.
+ */
+function nodeWithIntlProp(node) {
+  return React.cloneElement(node, { intl });
+}
+
+export default {
+  shallowWithIntl(node) {
+    return shallow(nodeWithIntlProp(node), { context: { intl } });
+  },
+
+  mountWithIntl(node) {
+    return mount(nodeWithIntlProp(node), {
+      context: { intl },
+      childContextTypes: { intl: intlShape }
+    });
+  }
+};
+```
+
+### Usage
+
+Create a file with the above helper in e.g. `helpers/intl-enzyme-test-helper.js` and `import` the methods you need in your tests.
+
+```js
+// intl-enzyme-test-helper.js
+
+import { mountWithIntl } from 'helpers/intl-enzyme-test-helper.js';
+
+const wrapper = mountWithIntl(
+  <CustomComponent />
+);
+
+expect(wrapper.state('foo')).to.equal('bar');    // OK
+expect(wrapper.text()).to.equal('Hello World!'); // OK
+```
+
+Based on [this gist](https://gist.github.com/mirague/c05f4da0d781a9b339b501f1d5d33c37/).
 
 ## Jest
 
