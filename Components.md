@@ -79,7 +79,18 @@ Assuming `navigator.language` is `"fr"`:
 <div><span>mardi 5 avril 2016</span></div>
 ```
 
-**Note:** Nested `<IntlProvider>` components can be used to provide a different, or modified i18n context to a subtree of the app. In these cases, the nested `<IntlProvider>` will inherit from its nearest ancestor `<IntlProvider>`. A nested strategy can be employed to provide a subset of translations to a subtree. See: [Nested Example app](https://github.com/yahoo/react-intl/tree/master/examples/nested)
+**Dynamic Language Selection**
+By default, changes to the `locale` at runtime may not trigger a re-render of child elements. To solve this, and enable dynamic locale modification, add a `key` property to the `<IntlProvider>` and set it to the locale:
+
+```
+<IntlProvider locale={localeProp} key={localeProp} messages={messagesProp}>
+  <App />
+</IntlProvider>
+```
+(See #243.)
+
+**Multiple Translation Contexts** 
+Nested `<IntlProvider>` components can be used to provide a different, or modified i18n context to a subtree of the app. In these cases, the nested `<IntlProvider>` will inherit from its nearest ancestor `<IntlProvider>`. A nested strategy can be employed to provide a subset of translations to a subtree. See: [Nested Example app](https://github.com/yahoo/react-intl/tree/master/examples/nested)
 
 ## Date Formatting Components
 
