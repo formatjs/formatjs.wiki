@@ -147,12 +147,17 @@ By default `<FormattedDate>` will render the formatted date into a `<span>`. If 
 <span>4/5/2016</span>
 ```
 
-**Example with format:**
+**Example with Options:**
 ```js
-<FormattedDate value={new Date(1459832991883)} month="long" year="numeric" day="2-digit"/>
+<FormattedDate
+  value={new Date(1459832991883)}
+  year='numeric'
+  month='long'
+  day='2-digit'
+/>
 ```
 ```html
-<span>05 April 2016</span>
+<span>April 05, 2016</span>
 ```
 
 ### `<FormattedTime>`
