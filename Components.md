@@ -147,6 +147,14 @@ By default `<FormattedDate>` will render the formatted date into a `<span>`. If 
 <span>4/5/2016</span>
 ```
 
+**Example with format:**
+```js
+<FormattedDate value={new Date(1459832991883)} month="long" year="numeric" day="2-digit"/>
+```
+```html
+<span>05 April 2016</span>
+```
+
 ### `<FormattedTime>`
 
 This component uses the [`formatTime`](API#formattime) and [`Intl.DateTimeFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat) APIs and has `props` that correspond to the `DateTimeFormatOptions` specified above, with the following defaults:
