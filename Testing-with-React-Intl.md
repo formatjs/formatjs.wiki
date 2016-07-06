@@ -253,21 +253,27 @@ const { intl } = intlProvider.getChildContext();
  * When using React-Intl `injectIntl` on components, props.intl is required.
  */
 function nodeWithIntlProp(node) {
-  return React.cloneElement(node, { intl });
+    return React.cloneElement(node, { intl });
 }
 
-export default {
-  shallowWithIntl(node) {
-    return shallow(nodeWithIntlProp(node), { context: { intl } });
-  },
+export function shallowWithIntl(node, { context }) {
+    return shallow(
+        nodeWithIntlProp(node),
+        {
+            context: Object.assign({}, context, {intl}),
+        }
+    );
+}
 
-  mountWithIntl(node) {
-    return mount(nodeWithIntlProp(node), {
-      context: { intl },
-      childContextTypes: { intl: intlShape }
-    });
-  }
-};
+export function mountWithIntl(node, { context, childContextTypes }) {
+    return mount(
+        nodeWithIntlProp(node),
+        {
+            context: Object.assign({}, context, {intl}),
+            childContextTypes: Object.assign({}, { intl: intlShape }, childContextTypes)
+        }
+    );
+}
 ```
 
 ### Usage
