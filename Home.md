@@ -226,6 +226,7 @@ _**TODO:** Add details for each of these:_
 - Message Descriptor
 - Message Syntax
 - Defining default messages for extraction
+- Custom, named formats
 
 ## Example Apps
 
