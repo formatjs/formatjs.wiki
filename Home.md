@@ -125,6 +125,11 @@ addLocaleData([...en, ...fr, ...es]);
 If your app supports many locales, you can also dynamically load the locale data needed for the current user's language. This would involve outputting a different HTML document per users which includes a `<script>` to the correct locale data file. When loading a locale data file in a runtime _without_ a module system, it will be added to a global variable: __`ReactIntlLocaleData`__. Here's an example of loading React Intl and locale data for a French user:
 
 ```html
+<!-- Load React and ReactDOM if they're not already on the page. -->
+<script src="https://npmcdn.com/react@latest/dist/react.min.js"></script>
+<script src="https://npmcdn.com/react-dom@latest/dist/react-dom.min.js"></script>
+
+<!-- Load ReactIntl and its locale data for French. -->
 <script src="https://npmcdn.com/react-intl@latest/dist/react-intl.min.js"></script>
 <script src="https://npmcdn.com/react-intl@latest/locale-data/fr.js"></script>
 <script>
