@@ -29,11 +29,11 @@ Internationalizing web apps is an involved and complex task. If you're new to i1
 
 **React Intl uses and builds on the [Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) built-in to JavaScript.**
 
-These APIs are in all modern browsers (except Safari, but it's in the [Safari Technology Preview](https://developer.apple.com/safari/technology-preview/)!) and Node.js since 0.12.
+These APIs are in all modern browsers (http://caniuse.com/#search=Intl) and Node.js since 0.12.
 
 For older browsers and Node you might need to polyfill the `Intl` APIs. The [Runtime Environments guide](http://formatjs.io/guides/runtime-environments/) provides an overview of doing this, and here's some specific info:
 
-- For older browsers (and current Safari) we recommend using the [`intl`](https://www.npmjs.com/package/intl) package on npm. Which can be used via [npmcdn](https://npmcdn.com/) or [polyfill.io](http://cdn.polyfill.io/v2/docs/).
+- For older browsers we recommend using the [`intl`](https://www.npmjs.com/package/intl) package on npm. Which can be used via [npmcdn](https://npmcdn.com/) or [polyfill.io](http://cdn.polyfill.io/v2/docs/).
 
 - By default Node only ships with basic English locale data. You can however [build a Node binary with all locale data](https://github.com/nodejs/node/wiki/Intl). We recommend doing this if you control the container your Node app runs in, otherwise you'll want to [polyfill `Intl` in Node](http://formatjs.io/guides/runtime-environments/#server).
 
