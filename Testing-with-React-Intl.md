@@ -297,4 +297,54 @@ Based on [this gist](https://gist.github.com/mirague/c05f4da0d781a9b339b501f1d5d
 
 ## Jest
 
-_**TODO:** Write docs for testing with Facebook's_ [_Jest_](https://facebook.github.io/jest/) _testing framework. If you're doing this, please feel free to contribute docs!_
+Testing with Jest can be divided into two approaches: snapshot's testing and DOM testing. Snapshot's testing is a relatively new feature and works out of the box. If you'd like DOM testing you need to use Enzyme or React's TestUtils.
+
+### Snapshot Testing
+
+Snapshot testing is a new feature of Jest that automatically generates text snapshots of your components and saves them on the disk so if the UI output changes, you get notified without manually writing any assertions on the component output.
+
+#### Helper function
+
+```js
+import React from 'react';
+import renderer from 'react-test-renderer';
+import { IntlProvider } from 'react-intl';
+
+const createComponentWithIntl = (children, props = { locale: 'en' }) => {
+  return renderer.create(
+    <IntlProvider {...props}>
+      {children}
+    </IntlProvider>
+  );
+}
+
+export default createComponentWithIntl;
+```
+
+#### Usage
+
+```js
+import React from 'react';
+import createComponentWithIntl from '../../utils/createComponentWithIntl';
+import AppMain from '../AppMain';
+
+test('app main should be rendered', () => {
+  const component = createComponentWithIntl(<AppMain/>);
+
+  let tree = component.toJSON();
+
+  expect(tree).toMatchSnapshot();
+
+  tree.props.onClick();
+
+  tree = component.toJSON();
+
+  expect(tree).toMatchSnapshot();
+});
+```
+
+You can find runnable example [here](https://github.com/yahoo/react-intl/tree/master/examples/jest-snapshot-testing) and more info about Jest [here](http://facebook.github.io/jest/).
+
+### DOM Testing
+
+If you want use Jest with DOM Testing read more info above in Enzyme section or in offical Jest [documentation](http://facebook.github.io/jest/docs/tutorial-react.html#dom-testing).
