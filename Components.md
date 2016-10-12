@@ -430,7 +430,7 @@ By default `<FormattedMessage>` will render the formatted string into a `<span>`
 <span>Hello, <b>Eric</b>!</span>
 ```
 
-This allows messages to still be defined as a plain string _without_ HTML — making it easier for it to be translated. At runtime, React will also optimize this by only re-rendering the variable parts of the message when they change. In the above example, if the user changed to their name, React would only need to update the contents of the `<b>` element.
+This allows messages to still be defined as a plain string _without_ HTML — making it easier for it to be translated. At runtime, React will also optimize this by only re-rendering the variable parts of the message when they change. In the above example, if the user changed their name, React would only need to update the contents of the `<b>` element.
 
 ### `<FormattedHTMLMessage>`
 
