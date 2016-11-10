@@ -98,7 +98,7 @@ const RelativeTime = ({date, intl}) => {
 
     return (
         <time
-            datetime={`${year}-${to2Digits(month)}-${to2Digits(day)}`}
+            dateTime={`${year}-${to2Digits(month)}-${to2Digits(day)}`}
             title={formattedDate}
         >
             <FormattedRelative value={date}/>
