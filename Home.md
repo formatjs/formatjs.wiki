@@ -33,7 +33,7 @@ These APIs are in all modern browsers (http://caniuse.com/#search=Intl) and Node
 
 For older browsers and Node you might need to polyfill the `Intl` APIs. The [Runtime Environments guide](http://formatjs.io/guides/runtime-environments/) provides an overview of doing this, and here's some specific info:
 
-- For older browsers we recommend using the [`intl`](https://www.npmjs.com/package/intl) package on npm. Which can be used via [npmcdn](https://npmcdn.com/) or [polyfill.io](http://cdn.polyfill.io/v2/docs/).
+- For older browsers we recommend using the [`intl`](https://www.npmjs.com/package/intl) package on npm. Which can be used via [unpkg](https://unpkg.com/) or [polyfill.io](http://cdn.polyfill.io/v2/docs/).
 
 - By default Node only ships with basic English locale data. You can however [build a Node binary with all locale data](https://github.com/nodejs/node/wiki/Intl). We recommend doing this if you control the container your Node app runs in, otherwise you'll want to [polyfill `Intl` in Node](http://formatjs.io/guides/runtime-environments/#server).
 
@@ -41,17 +41,17 @@ For older browsers and Node you might need to polyfill the `Intl` APIs. The [Run
 
 ### The `react-intl` Package
 
-The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distributes the following modules (links from [npmcdn](https://npmcdn.com/)):
+The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distributes the following modules (links from [unpkg](https://unpkg.com/)):
 
-- [__CommonJS__](https://npmcdn.com/react-intl@latest/lib/index.js):
+- [__CommonJS__](https://unpkg.com/react-intl@latest/lib/index.js):
   unbundled dependencies, `"main"` in `package.json`, warnings in dev.
-- [__ES6__](https://npmcdn.com/react-intl@latest/lib/index.es.js):
+- [__ES6__](https://unpkg.com/react-intl@latest/lib/index.es.js):
   unbundled dependencies, `"jsnext:main"` in `package.json`, warnings in dev.
-- [__UMD dev__](https://npmcdn.com/react-intl@latest/dist/react-intl.js):
+- [__UMD dev__](https://unpkg.com/react-intl@latest/dist/react-intl.js):
   bundled dependencies (except `react`), browser or Node, warnings.
-- [__UMD prod__](https://npmcdn.com/react-intl@latest/dist/react-intl.min.js):
+- [__UMD prod__](https://unpkg.com/react-intl@latest/dist/react-intl.min.js):
   minified, bundled dependencies (except `react`), browser or Node, no warnings.
-- [__UMD Locale Data__](https://npmcdn.com/react-intl@latest/locale-data/):
+- [__UMD Locale Data__](https://unpkg.com/react-intl@latest/locale-data/):
   grouped by language, browser or Node, `index.js` contains all locales.
 
 **Note:** React Intl's locale data is in a directory at the package's root. This allows the locale data to be `import`-ed or `require`-d relative to the package. For example:
@@ -126,12 +126,12 @@ If your app supports many locales, you can also dynamically load the locale data
 
 ```html
 <!-- Load React and ReactDOM if they're not already on the page. -->
-<script src="https://npmcdn.com/react@latest/dist/react.min.js"></script>
-<script src="https://npmcdn.com/react-dom@latest/dist/react-dom.min.js"></script>
+<script src="https://unpkg.com/react@latest/dist/react.min.js"></script>
+<script src="https://unpkg.com/react-dom@latest/dist/react-dom.min.js"></script>
 
 <!-- Load ReactIntl and its locale data for French. -->
-<script src="https://npmcdn.com/react-intl@latest/dist/react-intl.min.js"></script>
-<script src="https://npmcdn.com/react-intl@latest/locale-data/fr.js"></script>
+<script src="https://unpkg.com/react-intl@latest/dist/react-intl.min.js"></script>
+<script src="https://unpkg.com/react-intl@latest/locale-data/fr.js"></script>
 <script>
     ReactIntl.addLocaleData(ReactIntlLocaleData.fr);
 </script>
