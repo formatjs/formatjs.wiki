@@ -5,6 +5,7 @@ React Intl has a set of React components that provide a declarative way to setup
 - [Date Formatting Components](#date-formatting-components)
 - [Number Formatting Components](#number-formatting-components)
 - [String Formatting Components](#string-formatting-components)
+- [Using React-Intl with React Native](#using-react-intl-with-react-native)
 
 ## Why Components?
 
