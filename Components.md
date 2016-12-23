@@ -441,3 +441,21 @@ This allows messages to still be defined as a plain string _without_ HTML — ma
 **Note:** This component is provided for apps that have a legacy external strings which contain HTML, but is not recommended, use [`<FormattedMessage>`](#formattedmessage) instead, if you can.
 
 This component uses the [`formatHTMLMessage`](API#formathtmlmessage) API and has the same props as `<FormattedMessage>`, but it will accept messages that contain HTML. In order to protect against XSS, all string `values` will be HTML-escaped and the resulting formatted message will be set via `dangerouslySetInnerHTML`. This means that `values` _cannot_ contain React element like `<FormattedMessage>` and this component will be less performant.
+
+### Using React-Intl with React Native
+
+React Intl uses the `span` element by default to render text. On React Native we need to use a `Text` element.
+
+In order to achieve this, you need to tell the `IntlProvider` to use the `Text` component.
+
+If you wish to add custom styling to the Text element, we suggest that you create a custom React component `MyText` that contains that styling and pass that component instead of `Text`.
+
+```
+
+import { Text } from 'react-native';
+
+<IntlProvider locale="en" textComponent={Text}>
+    <App />
+</IntlProvider>
+
+```
