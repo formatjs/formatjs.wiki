@@ -64,7 +64,7 @@ addLocaleData(frLocaleData);
 type MessageDescriptor = {
     id: string,
     defaultMessage: string,
-    description?: string,
+    description?: string | object,
 };
 
 type MessageDescriptorMap = {[key: string]: MessageDescriptor};
@@ -380,7 +380,7 @@ React Intl has a Message Descriptor concept which is used to define your app's d
 type MessageDescriptor = {
     id: string,
     defaultMessage?: string,
-    description?: string,
+    description?: string | object,
 };
 ```
 
