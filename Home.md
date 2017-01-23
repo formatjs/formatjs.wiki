@@ -24,6 +24,7 @@ Internationalizing web apps is an involved and complex task. If you're new to i1
 
 - [Basic Internationalization Principles](http://formatjs.io/guides/basic-i18n/)
 - [Runtime Environments](http://formatjs.io/guides/runtime-environments/)
+- [Internationalization Tutorial From Smashing Magazine](https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/)
 
 ### I18n in JavaScript
 
