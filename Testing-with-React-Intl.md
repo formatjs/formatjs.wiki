@@ -256,7 +256,7 @@ function nodeWithIntlProp(node) {
     return React.cloneElement(node, { intl });
 }
 
-export function shallowWithIntl(node, { context }) {
+export function shallowWithIntl(node, { context } = {}) {
     return shallow(
         nodeWithIntlProp(node),
         {
@@ -265,7 +265,7 @@ export function shallowWithIntl(node, { context }) {
     );
 }
 
-export function mountWithIntl(node, { context, childContextTypes }) {
+export function mountWithIntl(node, { context, childContextTypes } = {}) {
     return mount(
         nodeWithIntlProp(node),
         {
