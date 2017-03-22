@@ -144,7 +144,7 @@ If your app supports many locales, you can also dynamically load the locale data
 
 Now with React Intl and its locale data loaded an i18n context can be created for your React app.
 
-React Intl uses the provider pattern to scope an i18n context to a tree of components. This allows configuration like the current locale and set of translated strings/messages to be proved at the root of a component tree and made available to the `<Formatted*>` components. This is the same concept as what Flux frameworks like [Redux](http://redux.js.org/) use to provide access to a store within a component tree.
+React Intl uses the provider pattern to scope an i18n context to a tree of components. This allows configuration like the current locale and set of translated strings/messages to be provided at the root of a component tree and made available to the `<Formatted*>` components. This is the same concept as what Flux frameworks like [Redux](http://redux.js.org/) use to provide access to a store within a component tree.
 
 **All apps using React Intl must use the [`<IntlProvider>` component](Components#intlprovider).**
 
