@@ -301,7 +301,7 @@ Testing with Jest can be divided into two approaches: snapshot's testing and DOM
 
 ### Snapshot Testing
 
-Snapshot testing is a new feature of Jest that automatically generates text snapshots of your components and saves them on the disk so if the UI output changes, you get notified without manually writing any assertions on the component output.
+Snapshot testing is a new feature of Jest that automatically generates text snapshots of your components and saves them on the disk so if the UI output changes, you get notified without manually writing any assertions on the component output. Use either helper function or mock as described below.
 
 #### Helper function
 
@@ -345,6 +345,41 @@ test('app main should be rendered', () => {
 
 You can find runnable example [here](https://github.com/yahoo/react-intl/tree/master/examples/jest-snapshot-testing) and more info about Jest [here](http://facebook.github.io/jest/).
 
+#### Jest mock
+
+Following mock is simplified version of injectIntl, formatMessage just places defaultMessage. Should be placed in the root of your project (where node_modules reside) under __mocks__ subfolder:
+
+```js
+// ./__mocks__/react-intl.js
+import React from 'react';
+const Intl = jest.genMockFromModule('react-intl');
+
+const intl = {
+  formatMessage: ({defaultMessage}) => defaultMessage
+};
+
+Intl.injectIntl = (Node) => (props) => <Node {...props} intl={intl}/>;
+
+module.exports = Intl;
+```
+
+#### Usage with Jest & enzyme
+
+Jest will automatically mock react-intl, so no any extra implementation is needed, tests should work as is:
+
+```js
+import React from 'react';
+import { shallow } from 'enzyme';
+import AppMain from '../AppMain';
+
+test('app main should be rendered', () => {
+  const wrapper = shallow(<AppMain/>);
+  expect(wrapper).toMatchSnapshot();
+})
+```
+
 ### DOM Testing
 
 If you want use Jest with DOM Testing read more info above in Enzyme section or in offical Jest [documentation](http://facebook.github.io/jest/docs/tutorial-react.html#dom-testing).
+
+
