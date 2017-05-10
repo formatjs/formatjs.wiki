@@ -3,11 +3,11 @@ There are a few API layers that React Intl provides and is built on. When using 
 1. [ECMAScript Internationalization API](#ecmascript-internationalization-api)
 2. [FormatJS Internationalization Formatters](#formatjs-internationalization-formatters)
 3. [React Intl API](#react-intl-api)
-  - [Locale Data APIs](#locale-data-apis)
-  - [Injection API](#injection-api)
-  - [Date Formatting APIs](#date-formatting-apis)
-  - [Number Formatting APIs](#number-formatting-apis)
-  - [String Formatting APIs](#string-formatting-apis)
+   - [Locale Data APIs](#locale-data-apis)
+   - [Injection API](#injection-api)
+   - [Date Formatting APIs](#date-formatting-apis)
+   - [Number Formatting APIs](#number-formatting-apis)
+   - [String Formatting APIs](#string-formatting-apis)
 4. [React Intl Components](#react-intl-components)
 
 ## ECMAScript Internationalization API
