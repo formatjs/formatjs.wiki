@@ -42,7 +42,13 @@ For older browsers and Node you might need to polyfill the `Intl` APIs. The [Run
 
 ### The `react-intl` Package
 
-The [`react-intl` npm package](https://www.npmjs.com/package/react-intl) distributes the following modules (links from [unpkg](https://unpkg.com/)):
+Install the [`react-intl` npm package](https://www.npmjs.com/package/react-intl) via npm:
+
+```bash
+$ npm install react-intl --save
+```
+
+The `react-intl` npm package distributes the following modules (links from [unpkg](https://unpkg.com/)):
 
 - [__CommonJS__](https://unpkg.com/react-intl@latest/lib/index.js):
   unbundled dependencies, `"main"` in `package.json`, warnings in dev.
