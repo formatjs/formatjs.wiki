@@ -3,6 +3,7 @@
 - [DOM rendering](#dom-rendering)
 - [Enzyme](#enzyme)
 - [Jest](#jest)
+- [Storybook](#storybook)
 
 ## `Intl` Polyfill
 
@@ -383,4 +384,8 @@ test('app main should be rendered', () => {
 
 If you want use Jest with DOM Testing read more info above in Enzyme section or in offical Jest [documentation](http://facebook.github.io/jest/docs/tutorial-react.html#dom-testing).
 
+## Storybook
 
+### Intl
+
+If you want to use `react-intl` inside of [Storybook](https://storybooks.js.org) you can use [`storybook-addon-intl`](https://github.com/truffls/storybook-addon-intl) which provides an easy to use wrapper for `react-intl` including a local switcher so you can test your component in all provided languages.
