@@ -73,7 +73,7 @@ We've made React Intl work well with module bundlers like: Browserify, Webpack, 
 
 - The `"browser"` field in `package.json` is specified so that only basic English locale data is included when bundling. This way when using the `"main"` module in Node all locale data is loaded, but ignored when bundled for the browser.
 
-- An ES6 version of React Intl is provided as `"jsnext:main"` in `package.json` and can be used with Rollup.
+- An ES6 version of React Intl is provided as `"jsnext:main"` and `"module"` in `package.json` and can be used with Rollup.
 
 - Development-time warnings are wrapped with `process.env.NODE_ENV !== 'production'`, this allows you to specify `NODE_ENV` when bundling and minifying to have these code blocks removed.
 
