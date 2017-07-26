@@ -53,7 +53,7 @@ The `react-intl` npm package distributes the following modules (links from [unpk
 - [__CommonJS__](https://unpkg.com/react-intl@latest/lib/index.js):
   unbundled dependencies, `"main"` in `package.json`, warnings in dev.
 - [__ES6__](https://unpkg.com/react-intl@latest/lib/index.es.js):
-  unbundled dependencies, `"jsnext:main"` in `package.json`, warnings in dev.
+  unbundled dependencies, `"jsnext:main"` and `"module"` in `package.json`, warnings in dev.
 - [__UMD dev__](https://unpkg.com/react-intl@latest/dist/react-intl.js):
   bundled dependencies (except `react`), browser or Node, warnings.
 - [__UMD prod__](https://unpkg.com/react-intl@latest/dist/react-intl.min.js):
