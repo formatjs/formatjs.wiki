@@ -360,7 +360,13 @@ const intl = {
   formatMessage: ({defaultMessage}) => defaultMessage
 };
 
-Intl.injectIntl = (Node) => (props) => <Node {...props} intl={intl}/>;
+Intl.injectIntl = (Node) => {
+  const renderWrapped = props => <WrappedComponent {...props} intl={intl} />;
+  renderWrapped.displayName = WrappedComponent.displayName
+    || WrappedComponent.name
+    || 'Component'
+  return renderWrapped;
+};
 
 module.exports = Intl;
 ```
