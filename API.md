@@ -392,9 +392,11 @@ The message formatting APIs go the extra mile to provide fallbacks for the commo
 
 1. Lookup and format the translated message at `id`, passed to `<IntlProvider>`.
 2. Fallback to formatting the `defaultMessage`.
-3. Fallback to translated message at `id`'s source.
-4. Fallback to `defaultMessage` source.
+3. Fallback to source of translated message at `id`.
+4. Fallback to source of `defaultMessage`.
 5. Fallback to the literal message `id`.
+
+Above, "source" refers to using the template as is, without any substitutions made.
 
 #### `formatMessage`
 
