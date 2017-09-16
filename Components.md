@@ -414,6 +414,19 @@ By default `<FormattedMessage>` will render the formatted string into a `<span>`
 ```html
 <span>Hello, Eric!</span>
 ```
+**Example:** function as the child
+```js
+<FormattedMessage id="title">
+    {(txt) => (
+        <H1>
+            {txt}
+        </H1>
+    )}
+</FormattedMessage>
+```
+```html
+<h1>Hello, Eric!</h1>
+```
 
 **Note:** Messages can be simple strings _without_ placeholders, and that's the most common type of message. This case is highly-optimized, but still has the benefits of the [fallback procedure](#message-formatting-fallbacks).
 
