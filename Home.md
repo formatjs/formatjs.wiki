@@ -100,7 +100,7 @@ Whether you use the ES6, CommonJS, or UMD version of React Intl, they all provid
 
 React Intl relies on locale data to support its plural and relative-time formatting features. This locale data is split out from the main library because it's 39KB gz, and instead grouped per **language**; e.g., `en.js`, `fr.js`, `zh.js`, etc.
 
-If you are targeting browsers or Node versions which don't have the `Intl` APIs built-in, you'll need to polyfill the runtime using the Intl.js polyfill ([See above for details](#i18n-in-javascript).) This polyfill also has its locale data seperated into files that are organized by **locale tag**; e.g., `en-US.js`, `fr.js`, `zh-Hant-TW.js`, etc.
+If you are targeting browsers or Node versions which don't have the `Intl` APIs built-in, you'll need to polyfill the runtime using the Intl.js polyfill ([See above for details](#i18n-in-javascript).) This polyfill also has its locale data separated into files that are organized by **locale tag**; e.g., `en-US.js`, `fr.js`, `zh-Hant-TW.js`, etc.
 
 Because of these differences in how the locale data is organized, you'll need to put extra attention on the locale data files available for the Intl.js polyfill and React Intl when loading locale data dynamically.
 
