@@ -387,7 +387,7 @@ The message formatting APIs go the extra mile to provide fallbacks for the commo
 
 ### `<FormattedMessage>`
 
-This component uses the [`formatMessage`](API#formatmessage) API and has `props` that correspond a [Message Descriptor](#message-descriptor).
+This component uses the [`formatMessage`](API#formatmessage) API and has `props` that correspond to a [Message Descriptor](#message-descriptor).
 
 **Props Types:**
 ```js
