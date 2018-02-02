@@ -353,7 +353,7 @@ Following mock is simplified version of injectIntl, formatMessage just places de
 ```js
 // ./__mocks__/react-intl.js
 import React from 'react';
-const Intl = require.requireActual('react-intl');
+const Intl = jest.genMockFromModule('react-intl');
 
 // Here goes intl context injected into component, feel free to extend
 const intl = {
