@@ -257,21 +257,23 @@ function nodeWithIntlProp(node) {
     return React.cloneElement(node, { intl });
 }
 
-export function shallowWithIntl(node, { context } = {}) {
+export function shallowWithIntl(node, { context, ...additionalOptions } = {}) {
     return shallow(
         nodeWithIntlProp(node),
         {
             context: Object.assign({}, context, {intl}),
+            ...additionalOptions,
         }
     );
 }
 
-export function mountWithIntl(node, { context, childContextTypes } = {}) {
+export function mountWithIntl(node, { context, childContextTypes, ...additionalOptions } = {}) {
     return mount(
         nodeWithIntlProp(node),
         {
             context: Object.assign({}, context, {intl}),
-            childContextTypes: Object.assign({}, { intl: intlShape }, childContextTypes)
+            childContextTypes: Object.assign({}, { intl: intlShape }, childContextTypes),
+            ...additionalOptions,
         }
     );
 }
