@@ -333,7 +333,7 @@ React Intl provides two components to format strings:
 - [`<FormattedMessage>`](#formattedmessage)
 - [`<FormattedHTMLMessage>`](#formattedhtmlmessage)
 
-It is recommended that use you `<FormattedMessage>` because it provides greater rich-text formatting features while also being more performant. `<FormattedHTMLMessage>` is provided for apps that have a legacy external strings which contain HTML.
+It is recommended that you use `<FormattedMessage>` because it provides greater rich-text formatting features while also being more performant. `<FormattedHTMLMessage>` is provided for apps that have a legacy external strings which contain HTML.
 
 ### Message Syntax
 
