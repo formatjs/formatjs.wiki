@@ -1,4 +1,4 @@
--- @nmolenaar || Freelance developer --
+@nmolenaar
 
 **Welcome to React Intl's Wiki! This is the place to find React Intl's docs for v2** (v1 docs are [here](http://formatjs.io/react/v1/)). This wiki is open; if you see a typo or bad link, just fix it. Also, feel free to contribute to the docs to make them better.
 
