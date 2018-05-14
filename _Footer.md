@@ -1,1 +1,1 @@
-Visit **[www.lopudesigns.com](www.lopudesigns.com)** for all the best in software development 
+ 
