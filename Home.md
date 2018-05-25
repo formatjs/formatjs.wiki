@@ -246,7 +246,7 @@ There are several [**runnable example apps**](https://github.com/yahoo/react-int
 
 ## API Reference
 
-There are a few API layers that React Intl provides and is built on. When using React Intl you'll interacting with `Intl` built-ins, React Intl's API, and its React components:
+There are a few API layers that React Intl provides and is built on. When using React Intl you'll be interacting with `Intl` built-ins, React Intl's API, and its React components:
 
 - [ECMAScript Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)
 - [React Intl API](API)
