@@ -8,7 +8,7 @@ Currently, there is a plugin available for `atom` and `nuclide`.
 - [atom-react-intl-snippets](https://atom.io/packages/atom-react-intl-snippets)
 
 
-## Other Tools
+## Editors
 
 - [BabelEdit](https://www.codeandweb.com/babeledit) - Translation file editor with syntax check
 
