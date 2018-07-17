@@ -430,7 +430,7 @@ By default `<FormattedMessage>` will render the formatted string into a `<span>`
 
 **Note:** Messages can be simple strings _without_ placeholders, and that's the most common type of message. This case is highly-optimized, but still has the benefits of the [fallback procedure](#message-formatting-fallbacks).
 
-#### Rich Text Formatting:
+#### Rich Text Formatting
 
 `<FormattedMessage>` also supports rich-text formatting by passing React elements to the `values` prop. In the message you need to use a simple argument (e.g., `{name}`); here's an example:
 
