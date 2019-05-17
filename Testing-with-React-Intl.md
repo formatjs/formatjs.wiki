@@ -4,6 +4,7 @@
 - [Enzyme](#enzyme)
 - [Jest](#jest)
 - [Storybook](#storybook)
+- [react-testing-library](#react-testing-library)
 
 ## `Intl` Polyfill
 
