@@ -1,3 +1,7 @@
+## 3.0.0
+
+TBD
+
 ## 2.0.0
 
 - [Use React 0.14 or 15](#use-react-014-or-15)
