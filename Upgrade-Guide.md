@@ -1,7 +1,7 @@
 ## 3.0.0 [WIP]
 
 - [Use React 16.3 and upwards](#use-react-163-and-upwards)
-- [Update withRef to forwardRef](#update-withref-to-forwardref)
+- [Migrate from withRef to forwardRef](#update-withref-to-forwardref)
 
 ### Use React 16.3 and upwards
 
