@@ -1,7 +1,7 @@
 ## 3.0.0 [WIP]
 
 - [Use React 16.3 and upwards](#use-react-163-and-upwards)
-- [Migrate from withRef to forwardRef](#update-withref-to-forwardref)
+- [Migrate withRef to forwardRef](#migrate-withref-to-forwardref)
 
 ### Use React 16.3 and upwards
 
@@ -9,7 +9,7 @@ React Intl v3 supports the new context API, fixing all kinds of tree update prob
 In addition it makes use of the new lifecycle hooks (and gets rid of the [deprecated](https://reactjs.org/blog/2018/03/27/update-on-async-rendering.html) ones).
 It also supports the new `React.forwardRef()` enabling users to directly access refs using the standard `ref` prop (see beneath for further information).
 
-### Update withRef to forwardRef
+### Migrate withRef to forwardRef
 
 With the update to React `>= 16.3` we got the option to use the new `React.forwardRef()` feature and because of this deprecated the use of the `withRef` option for the `injectIntl` HOC in favour of `forwardRef`.
 When `forwardRef` is set to true, you can now simply pretend the HOC wasn't there at all.
