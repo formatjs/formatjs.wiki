@@ -1,6 +1,82 @@
-## 3.0.0
+## 3.0.0 [WIP]
 
-TBD
+- [Use React 16.3 and upwards](#use-react-163-and-upwards)
+- [Update withRef to forwardRef](#update-withref-to-forwardref)
+
+### Use React 16.3 and upwards
+
+React Intl v3 supports the new context API, fixing all kinds of tree update problems :tada:
+In addition it makes use of the new lifecycle hooks (and gets rid of the [deprecated](https://reactjs.org/blog/2018/03/27/update-on-async-rendering.html) ones).
+It also supports the new `React.forwardRef()` enabling users to directly access refs using the standard `ref` prop (see beneath for further information).
+
+### Update withRef to forwardRef
+
+With the update to React `>= 16.3` we got the option to use the new `React.forwardRef()` feature and because of this deprecated the use of the `withRef` option for the `injectIntl` HOC in favour of `forwardRef`.
+When `forwardRef` is set to true, you can now simply pretend the HOC wasn't there at all.
+
+Intl v2:
+```js
+import React from 'react'
+import { injectIntl } from 'react-intl'
+
+class MyComponent extends React.Component {
+  doSomething = () => console.log(this.state || null)
+
+  render () {
+    return (
+      <div>Hello World</div>
+    )
+  }
+}
+
+export default injectIntl(MyComponent, { withRef: true })
+
+// somewhere else
+class Parent extends React.Component {
+  componentDidMount () {
+    this.myComponentRef.getWrappedInstance().doSomething()
+  }
+
+  render () {
+    return (
+      <MyComponent ref={(ref) => {this.myComponentRef = ref}} />
+    )
+  }
+}
+```
+
+Intl v3:
+```js
+import React from 'react'
+import { injectIntl } from 'react-intl'
+
+class MyComponent extends React.Component {
+  doSomething = () => console.log(this.state || null)
+
+  render () {
+    return (
+      <div>Hello World</div>
+    )
+  }
+}
+
+export default injectIntl(MyComponent, { forwardRef: true })
+
+// somewhere else
+class Parent extends React.Component {
+  myComponentRef = React.createRef()
+
+  componentDidMount () {
+    this.myComponentRef.doSomething() // no need to call getWrappedInstance()
+  }
+
+  render () {
+    return (
+      <MyComponent ref={this.myComponentRef} />
+    )
+  }
+}
+```
 
 ## 2.0.0
 
