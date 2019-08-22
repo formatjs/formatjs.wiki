@@ -1,1 +1,1 @@
-This page has been migrated to https://github.com/formatjs/react-intl/blob/master/docs/Updated-Guide.md
+This page has been migrated to https://github.com/formatjs/react-intl/blob/master/docs/Upgrade-Guide.md
