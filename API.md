@@ -1,1 +1,1 @@
-This page has been migrated to https://github.com/formatjs/react-intl/blob/master/docs/API.md
+This page has been migrated to https://github.com/formatjs/formatjs/blob/master/packages/website/docs/react-intl/api.md
