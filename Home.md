@@ -1,1 +1,1 @@
-This document has been migrated to https://github.com/formatjs/react-intl/tree/master/docs
+This document has been migrated to https://formatjs.io/
