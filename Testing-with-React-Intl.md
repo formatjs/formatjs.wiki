@@ -1,1 +1,1 @@
-This page has been migrated to https://github.com/formatjs/formatjs/blob/master/packages/website/docs/react-intl/testing-with-react-intl.md
+This page has been migrated to https://formatjs.io/docs/react-intl/testing
