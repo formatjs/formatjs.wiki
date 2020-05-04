@@ -1,3 +1,3 @@
 The upgrade guide has been migrated to:
-- v2 upgrade: https://github.com/formatjs/formatjs/blob/master/packages/website/docs/react-intl/upgrade-guide-2.x.md
-- v3 upgrade: https://github.com/formatjs/formatjs/blob/master/packages/website/docs/react-intl/upgrade-guide-3.x.md
+- v2 upgrade: https://formatjs.io/docs/react-intl/upgrade-guide-2x
+- v3 upgrade: https://formatjs.io/docs/react-intl/upgrade-guide-3x
