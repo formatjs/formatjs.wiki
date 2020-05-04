@@ -1,1 +1,1 @@
-This page has been migrated to https://github.com/formatjs/react-intl/blob/master/docs/IDE-plugins-&-Tools.md
+This page has been migrated to https://formatjs.io/docs/react-intl/testing
